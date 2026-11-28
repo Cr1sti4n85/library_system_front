@@ -1,7 +1,12 @@
 import "./App.css";
+import { Dashboard } from "./pages/dashboard/Dashboard";
 
 function App() {
-  return <div>Hello</div>;
+  return (
+    <>
+      <Dashboard />
+    </>
+  );
 }
 
 export default App;
