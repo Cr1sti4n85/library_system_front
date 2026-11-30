@@ -11,15 +11,15 @@ export type BookLoan = {
   loanType: BookLoanType;
   status: BookLoanStatus;
   checkoutDate: string;
-  dueDate?: string;
-  remainingDays?: number;
+  dueDate: string;
+  remainingDays: number;
   returnDate: string;
   renewalCount?: number;
   maxRenewals?: number;
   fineAmount?: number;
   isFinePaid?: boolean;
   isOverdue?: boolean;
-  overdueDays?: number;
+  overdueDays: number;
   notes?: string;
   createdAt?: string;
   updatedAt?: string;
@@ -28,9 +28,8 @@ export type BookLoan = {
 export type BookLoanType = "CHECKOUT" | "RENEWAL" | "RETURN";
 
 export type BookLoanStatus =
-  | "ACTIVE"
+  | "CHECKED_OUT"
   | "RETURNED"
   | "OVERDUE"
-  | "CANCELLED"
   | "LOST"
   | "DAMAGED";
