@@ -1,20 +1,36 @@
-import StatsCard from "../../components/StatsCard";
-import { StatsConfig } from "../../components/StatsConfig";
+import { AutoAwesome } from "@mui/icons-material";
+import StatsCard from "../../components/dashboard/StatsCard";
+import { StatsConfig } from "../../components/dashboard/StatsConfig";
+import { Box, LinearProgress, Tab, Tabs } from "@mui/material";
+import { useState } from "react";
+import CurrentLoans from "../../components/dashboard/CurrentLoans";
+import Reservations from "../../components/dashboard/Reservations";
+import ReadingHistory from "../../components/dashboard/ReadingHistory";
+import Recommendations from "../../components/dashboard/Recommendations";
 
 export const Dashboard = () => {
+  const [activeTab, setActiveTab] = useState<number>(0);
   const statsData = StatsConfig({
     myLoans: [],
     reservations: [],
     stats: [],
   });
+
+  const handleTabChange = (
+    event: React.SyntheticEvent<Element, Event>,
+    newTab: number,
+  ) => {
+    setActiveTab(newTab);
+  };
+
   return (
-    <main className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to bg-purple-500 py-8">
+    <main className="min-h-screen bg-linear-to-br from-indigo-50 via-white to bg-purple-500 py-8">
       <div className="max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-8 animate-fade-in-up">
+        <header className="mb-8 animate-fade-in-up">
           <h1 className="text-4xl font-bold text-indigo-500 mb-2">
             Mi{" "}
             <span
-              className="bg-gradient-to-r from-indigo-600 to-purple-600
+              className="bg-linear-to-r from-indigo-600 to-purple-600
             bg-clip-text text-transparent"
             >
               Dashboard
@@ -23,8 +39,8 @@ export const Dashboard = () => {
           <p className="text-lg text-gray-600">
             Monitorea tu travesía lectora y administra tu biblioteca
           </p>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mb-8 ">
+        </header>
+        <section className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mb-8 ">
           {statsData.map((item) => (
             <StatsCard
               key={item.id}
@@ -36,7 +52,65 @@ export const Dashboard = () => {
               textColor={item.textColor}
             />
           ))}
-        </div>
+        </section>
+        <section className="bg-white rounded-2xl shadow-2xl p-6 mb-8">
+          <div className="flex items-Center justify-between mb-4">
+            <div>
+              <h3 className="text-xl font-bold text-gray-900 mb-1">
+                Objetivos de lectura de 2027
+              </h3>
+              <p className="text-gray-600">{25} de 30 libros leídos</p>
+            </div>
+            <div className="p-3 bg-linear-to-br from-indigo-100 to-purple-100 rounded-full ">
+              <AutoAwesome sx={{ fontSize: 32, color: "#4F46E5" }} />
+            </div>
+          </div>
+          <LinearProgress
+            variant="determinate"
+            value={(25 / 30) * 100}
+            sx={{
+              height: 10,
+              borderRadius: 6,
+              backgroundColor: "#E0E7FF",
+              "& .MuiLinearProgress-bar": {
+                background: "linear-gradient(90deg, #4F46E5 0%, #9333EA 100%)",
+                borderRadius: 6,
+              },
+            }}
+          />
+          <p className="text-sm text-gray-600 mt-2">{83.3}%</p>
+        </section>
+        <section className="bg-white rounded-2xl shadow-2xl overflow-hidden">
+          <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
+            <Tabs
+              sx={{
+                "& .MuiTab-root": {
+                  textTransform: "none",
+                  fontWeight: 600,
+                  fontSize: "1rem",
+                },
+                "& .Mui-selected": {
+                  color: "#4F46E5",
+                },
+                "& .MuiTabs-indicator": {
+                  backgroundColor: "#4F46E5",
+                },
+              }}
+              value={activeTab}
+              onChange={handleTabChange}
+              aria-label="informacion lecturas, préstamos y reservas"
+            >
+              <Tab label="Préstamos actuales" />
+              <Tab label="Reservaciones" />
+              <Tab label="Historial de lecturas" />
+              <Tab label="Recomendaciones" />
+            </Tabs>
+          </Box>
+          {activeTab === 0 && <CurrentLoans />}
+          {activeTab === 1 && <Reservations />}
+          {activeTab === 2 && <ReadingHistory />}
+          {activeTab === 3 && <Recommendations />}
+        </section>
       </div>
     </main>
   );
