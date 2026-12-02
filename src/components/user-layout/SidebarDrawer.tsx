@@ -11,18 +11,13 @@ import {
 import NavigationButton from "./NavigationButton";
 import { MenuBook } from "@mui/icons-material";
 import { navigationItems, secondaryItems } from "./NavigationItems";
-import { useLocation, useNavigate } from "react-router";
+import { useNavigate } from "react-router";
 import LogoutButton from "./LogoutButton";
+import { useIsActive } from "../../hooks/useIsActive";
 
 const SidebarDrawer = () => {
-  const location = useLocation();
   const navigate = useNavigate();
-  const isActive = (path: string) => {
-    if (path === "/") {
-      return location.pathname === "/";
-    }
-    return location.pathname.startsWith(path);
-  };
+  const isActive = useIsActive();
 
   const handleNavigation = (path: string) => {
     navigate(path);

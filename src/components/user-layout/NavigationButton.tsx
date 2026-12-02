@@ -8,7 +8,6 @@ const NavigationButton = ({
   item: NavigationItem;
   isActive: (path: string) => boolean;
 }) => {
-  const active = isActive(item.path);
   return (
     <ListItemButton
       sx={{
@@ -17,19 +16,21 @@ const NavigationButton = ({
         px: 2,
         transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
         position: "relative",
-        bgcolor: active
+        bgcolor: isActive(item.path)
           ? "linear-gradient(135deg, rgba(99, 102, 241, 0.25) 0%, rgba(168, 85, 247, 0.25) 100%)"
           : "transparent",
-        border: active
+        border: isActive(item.path)
           ? "1px solid rgba(99, 102, 241, 0.3)"
           : "1px solid transparent",
-        backdropFilter: active ? "blur(10px)" : "none",
+        backdropFilter: isActive(item.path) ? "blur(10px)" : "none",
         "&:hover": {
-          bgcolor: active ? alpha("#6366f1", 0.3) : "rgba(255, 255, 255, 0.05)",
+          bgcolor: isActive(item.path)
+            ? alpha("#6366f1", 0.3)
+            : "rgba(255, 255, 255, 0.05)",
           transform: "translateX(6px)",
           border: "1px solid rgba(255,255,255,0.08)",
         },
-        "&::before": active
+        "&::before": isActive(item.path)
           ? {
               content: '""',
               position: "absolute",
@@ -48,7 +49,7 @@ const NavigationButton = ({
       <ListItemIcon
         sx={{
           minWidth: 48,
-          color: active ? "#818cf8" : "rgba(255,255,255,0.7)",
+          color: isActive(item.path) ? "#818cf8" : "rgba(255,255,255,0.7)",
           transition: "all 0.3s ease",
         }}
       >
