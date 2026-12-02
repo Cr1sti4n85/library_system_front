@@ -25,7 +25,7 @@ export const Dashboard = () => {
 
   return (
     <main className="min-h-screen bg-linear-to-br from-indigo-50 via-white to bg-purple-500 py-8">
-      <div className="max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="px-4 sm:px-6 lg:px-8">
         <header className="mb-8 animate-fade-in-up">
           <h1 className="text-4xl font-bold text-indigo-500 mb-2">
             Mi{" "}
