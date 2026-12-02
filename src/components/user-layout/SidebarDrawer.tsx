@@ -1,6 +1,7 @@
 import {
   Avatar,
   Box,
+  Divider,
   List,
   ListItem,
   Tooltip,
@@ -9,8 +10,9 @@ import {
 
 import NavigationButton from "./NavigationButton";
 import { MenuBook } from "@mui/icons-material";
-import { navigationItems } from "./NavigationItems";
+import { navigationItems, secondaryItems } from "./NavigationItems";
 import { useLocation, useNavigate } from "react-router";
+import LogoutButton from "./LogoutButton";
 
 const SidebarDrawer = () => {
   const location = useLocation();
@@ -24,6 +26,10 @@ const SidebarDrawer = () => {
 
   const handleNavigation = (path: string) => {
     navigate(path);
+  };
+
+  const handleLogout = () => {
+    //TODO IMPLEMENT LOGOUT PROCESS
   };
   return (
     <Box
@@ -112,6 +118,27 @@ const SidebarDrawer = () => {
             </Tooltip>
           </ListItem>
         ))}
+        <Divider sx={{ borderColor: "rgba(255,255,255,0.25)", mx: 2 }} />
+        {secondaryItems.map((item, index) => (
+          <ListItem key={index}>
+            <Tooltip title={item.description} placement="right" arrow>
+              <div
+                className="w-full"
+                onClick={() => handleNavigation(item.path)}
+              >
+                <NavigationButton item={item} isActive={isActive} />
+              </div>
+            </Tooltip>
+          </ListItem>
+        ))}
+        <Box sx={{ p: 2 }}>
+          <div className="w-full" onClick={handleLogout}>
+            <LogoutButton />
+          </div>
+          <p className="pt-2 text-xs text-gray-600 text-center">
+            &copy; 2026 Todos los derechos reservados
+          </p>
+        </Box>
       </List>
     </Box>
   );
