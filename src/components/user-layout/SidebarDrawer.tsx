@@ -1,7 +1,30 @@
+import {
+  Avatar,
+  Box,
+  List,
+  ListItem,
+  Tooltip,
+  Typography,
+} from "@mui/material";
+
+import NavigationButton from "./NavigationButton";
 import { MenuBook } from "@mui/icons-material";
-import { Avatar, Box, Typography } from "@mui/material";
+import { navigationItems } from "./NavigationItems";
+import { useLocation, useNavigate } from "react-router";
 
 const SidebarDrawer = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const isActive = (path: string) => {
+    if (path === "/") {
+      return location.pathname === "/";
+    }
+    return location.pathname.startsWith(path);
+  };
+
+  const handleNavigation = (path: string) => {
+    navigate(path);
+  };
   return (
     <Box
       sx={{
@@ -51,9 +74,9 @@ const SidebarDrawer = () => {
         </Box>
         <Box>
           <Typography
-            variant="h5"
+            variant="h6"
             sx={{
-              fontWeight: 600,
+              fontWeight: 800,
               letterSpacing: 0.5,
               background: "linear-gradient(135deg, #ffffff 0%, #e0e7ff 100%)",
               backgroundClip: "text",
@@ -76,6 +99,20 @@ const SidebarDrawer = () => {
           </Typography>
         </Box>
       </Box>
+      <List>
+        {navigationItems.map((item, index) => (
+          <ListItem key={index}>
+            <Tooltip title={item.description} placement="right" arrow>
+              <div
+                className="w-full"
+                onClick={() => handleNavigation(item.path)}
+              >
+                <NavigationButton item={item} isActive={isActive} />
+              </div>
+            </Tooltip>
+          </ListItem>
+        ))}
+      </List>
     </Box>
   );
 };
