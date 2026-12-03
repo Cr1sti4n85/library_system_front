@@ -1,4 +1,5 @@
 import type { BookLoan } from "../types/bookLoan";
+import type { Genre } from "../types/genre";
 
 export const dummyBookLoans: BookLoan[] = [
   {
@@ -104,5 +105,62 @@ export const dummyBookLoans: BookLoan[] = [
     notes: "Libro devuelto con retraso. Multa pendiente de pago.",
     createdAt: "2026-10-20T15:00:00",
     updatedAt: "2026-11-05T12:00:00",
+  },
+];
+
+export const genres: Genre[] = [
+  {
+    id: 1,
+    code: "FIC",
+    name: "Ficción",
+    description: "Obras literarias basadas en hechos imaginarios o ficticios.",
+  },
+  {
+    id: 2,
+    code: "FAN",
+    name: "Fantasía",
+    description:
+      "Historias que incorporan magia, criaturas míticas y mundos imaginarios.",
+  },
+  {
+    id: 3,
+    code: "CIE",
+    name: "Ciencia ficción",
+    description:
+      "Obras que exploran avances científicos, tecnología y futuros hipotéticos.",
+  },
+  {
+    id: 4,
+    code: "ROM",
+    name: "Romance",
+    description:
+      "Historias centradas en relaciones amorosas y vínculos emocionales.",
+  },
+  {
+    id: 5,
+    code: "TER",
+    name: "Terror",
+    description: "Obras diseñadas para generar miedo, suspenso e inquietud.",
+  },
+  {
+    id: 6,
+    code: "HIS",
+    name: "Historia",
+    description:
+      "Libros que abordan acontecimientos históricos, personajes y civilizaciones.",
+  },
+  {
+    id: 7,
+    code: "BIO",
+    name: "Biografía",
+    description:
+      "Relatos sobre la vida, experiencias y trayectoria de personas reales.",
+  },
+  {
+    id: 8,
+    code: "MYS",
+    name: "Misterio",
+    description:
+      "Historias que giran alrededor de enigmas, investigaciones y secretos por resolver.",
   },
 ];

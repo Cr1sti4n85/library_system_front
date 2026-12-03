@@ -1,0 +1,81 @@
+import React, { useState } from "react";
+import InputLabel from "@mui/material/InputLabel";
+import MenuItem from "@mui/material/MenuItem";
+import FormControl from "@mui/material/FormControl";
+import type { SelectChangeEvent } from "@mui/material/Select";
+import Select from "@mui/material/Select";
+import GenreFilter from "../../components/book/GenreFilter";
+import { genres } from "../../data/mockData";
+
+const Book = () => {
+  const [selectedGenreId, setSelectedGenreId] = useState<number | null>(null);
+  const [availability, setAvailability] = useState<string>("ALL");
+
+  const handleGenreChange = (
+    event: React.ChangeEvent<HTMLInputElement> | null,
+  ) => {
+    if (event) {
+      const genreId = Number(event.target.value);
+      setSelectedGenreId(genreId);
+    }
+  };
+
+  const handleAvailabilityChange = (event: SelectChangeEvent) => {
+    setAvailability(event.target.value as string);
+  };
+
+  return (
+    <div className="min-h-screen bg-linear-to-br from-indigo-50 via-white to-purple-50">
+      <div className="bg-white border-b border-gray-200 text-center">
+        <div className="px-4 sm:px-6 lg:px-8 py-8">
+          <div className="text-4xl text-gray-900 mb-2">
+            <h1 className="font-bold">
+              Explora nuestra{" "}
+              <span className="bg-linear-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
+                Colección
+              </span>
+            </h1>
+            <p className="text-lg text-gray-600">
+              Descubre miles de libros que abarcan todos los géneros
+            </p>
+          </div>
+        </div>
+      </div>
+      <div className="px-4 sm:px-6 lg:px-8 py-8">
+        <div className="flex flex-col lg:flex-row gap-8">
+          <aside className="lg:w-72 space-y-6">
+            <div className="space-y-6">
+              <GenreFilter
+                genres={genres}
+                onGenreSelect={handleGenreChange}
+                selectedGenreId={selectedGenreId}
+              />
+              {/* Availability filter */}
+              <div className="bg-white rounded-xl shadow-md p-4 border border-gray-100">
+                <h3 className="text-lg font-bold text-gray-900 mb-4 pb-4 border-b border-gray-200">
+                  Disponibilidad
+                </h3>
+                <FormControl fullWidth>
+                  <InputLabel id="select-label">Disponibilidad</InputLabel>
+                  <Select
+                    labelId="select-availability"
+                    id=""
+                    value={availability}
+                    label="Disponibilidad"
+                    onChange={(e) => handleAvailabilityChange(e)}
+                  >
+                    <MenuItem value={"ALL"}>Todos</MenuItem>
+                    <MenuItem value={"AVAILABLE"}>Twenty</MenuItem>
+                    <MenuItem value={"CHECKED_OUT"}>Thirty</MenuItem>
+                  </Select>
+                </FormControl>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Book;
