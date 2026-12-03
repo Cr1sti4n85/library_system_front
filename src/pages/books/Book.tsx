@@ -5,9 +5,10 @@ import FormControl from "@mui/material/FormControl";
 import type { SelectChangeEvent } from "@mui/material/Select";
 import Select from "@mui/material/Select";
 import GenreFilter from "../../components/book/GenreFilter";
-import { genres } from "../../data/mockData";
+import { dummyBooks, genres } from "../../data/mockData";
 import { InputAdornment, TextField } from "@mui/material";
 import { Search, Sort } from "@mui/icons-material";
+import BookCard from "../../components/book/BookCard";
 
 const Book = () => {
   const [selectedGenreId, setSelectedGenreId] = useState<number | null>(null);
@@ -158,6 +159,11 @@ const Book = () => {
                   </Select>
                 </FormControl>
               </div>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {dummyBooks.map((book) => (
+                <BookCard key={book.id} book={book} />
+              ))}
             </div>
           </section>
         </div>
