@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, type ChangeEvent } from "react";
 import InputLabel from "@mui/material/InputLabel";
 import MenuItem from "@mui/material/MenuItem";
 import FormControl from "@mui/material/FormControl";
@@ -6,10 +6,15 @@ import type { SelectChangeEvent } from "@mui/material/Select";
 import Select from "@mui/material/Select";
 import GenreFilter from "../../components/book/GenreFilter";
 import { genres } from "../../data/mockData";
+import { InputAdornment, TextField } from "@mui/material";
+import { Search, Sort } from "@mui/icons-material";
 
 const Book = () => {
   const [selectedGenreId, setSelectedGenreId] = useState<number | null>(null);
   const [availability, setAvailability] = useState<string>("ALL");
+  const [searchTerm, setSearchTerm] = useState<string>("");
+  const [sortBy, setSortBy] = useState<string>("createdAt");
+  const [sortDirection, setSortDirection] = useState<string>("DESC");
 
   const handleGenreChange = (
     event: React.ChangeEvent<HTMLInputElement> | null,
@@ -22,6 +27,22 @@ const Book = () => {
 
   const handleAvailabilityChange = (event: SelectChangeEvent) => {
     setAvailability(event.target.value as string);
+  };
+
+  const handleSortChange = (event: SelectChangeEvent) => {
+    const [field, direction] = (event.target.value as string).split("-");
+    setSortBy(field);
+    setSortDirection(direction.toUpperCase());
+  };
+
+  const getCurrentSortValue = (): string => {
+    return `${sortBy}-${sortDirection.toLowerCase()}`;
+  };
+
+  const handleSearchTerm = (
+    event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
+    setSearchTerm(event.target.value);
   };
 
   return (
@@ -43,6 +64,7 @@ const Book = () => {
       </div>
       <div className="px-4 sm:px-6 lg:px-8 py-8">
         <div className="flex flex-col lg:flex-row gap-8">
+          {/* filter */}
           <aside className="lg:w-72 space-y-6">
             <div className="space-y-6">
               <GenreFilter
@@ -72,6 +94,72 @@ const Book = () => {
               </div>
             </div>
           </aside>
+          {/* Main Content */}
+          <section className="flex-1 space-y-6">
+            <div className="flex flex-col md:flex-row gap-4">
+              {/* Search input */}
+              <div className="flex-1">
+                <TextField
+                  fullWidth
+                  placeholder="Busca por título, autor o categoría..."
+                  value={searchTerm}
+                  onChange={(e) => handleSearchTerm(e)}
+                  slotProps={{
+                    input: {
+                      startAdornment: (
+                        <InputAdornment position="start">
+                          <Search className="text-gray-400" />
+                        </InputAdornment>
+                      ),
+                    },
+                  }}
+                  sx={{
+                    "& .MuiOutlinedInput-root": {
+                      "&:hover fieldset": {
+                        borderColor: "#4f46e5",
+                      },
+                      "& .Mui-focused fieldset": {
+                        borderColor: "#4f46e5",
+                      },
+                    },
+                  }}
+                />
+              </div>
+              {/* sort dropdown */}
+              <div className="md:w-64">
+                <FormControl fullWidth>
+                  <InputLabel>Ordenar por</InputLabel>
+                  <Select
+                    value={getCurrentSortValue()}
+                    onChange={(e) => handleSortChange(e)}
+                    label="Ordenar por"
+                    startAdornment={
+                      <InputAdornment position="start">
+                        <Sort className="text-gray-400" />
+                      </InputAdornment>
+                    }
+                    sx={{
+                      "& .MuiOutlinedInput-notchedOutline": {
+                        borderColor: "#e5e7eb",
+                      },
+                      "&:hover .MuiOutlinedInput-notchedOutline": {
+                        borderColor: "#4f46e5",
+                      },
+                      "& .Mui-focused .MuiOutlinedInput-notchedOutline": {
+                        borderColor: "#4f46e5",
+                      },
+                    }}
+                  >
+                    <MenuItem value={"title-asc"}>Título (A-Z)</MenuItem>
+                    <MenuItem value={"title-desc"}>Título (Z-A)</MenuItem>
+                    <MenuItem value={"author-asc"}>Autor (A-Z)</MenuItem>
+                    <MenuItem value={"author-desc"}>Autor (Z-A)</MenuItem>
+                    <MenuItem value={"createdAt-asc"}>Más recientes</MenuItem>
+                  </Select>
+                </FormControl>
+              </div>
+            </div>
+          </section>
         </div>
       </div>
     </div>

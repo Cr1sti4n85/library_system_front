@@ -6,7 +6,10 @@ import Navbar from "../../components/user-layout/Navbar";
 
 const UserLayout = () => {
   return (
-    <Box sx={{ display: "flex", minHeight: "100vh", bgColor: "white" }}>
+    <Box
+      component={"main"}
+      sx={{ display: "flex", minHeight: "100vh", bgColor: "white" }}
+    >
       {/* app bar */}
       <Navbar />
 
@@ -16,7 +19,7 @@ const UserLayout = () => {
       <UserSidebar />
       {/* main content */}
       <Box
-        component="main"
+        component="section"
         sx={{
           flexGrow: 1,
           width: { md: `calc(100% - ${drawerWidth}px)` },
