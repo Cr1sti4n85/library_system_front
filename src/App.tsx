@@ -2,6 +2,7 @@ import { Routes, Route } from "react-router";
 import "./App.css";
 import { Dashboard } from "./pages/dashboard/Dashboard";
 import UserLayout from "./pages/user-layout/UserLayout";
+import Book from "./pages/books/Book";
 
 function App() {
   return (
@@ -10,7 +11,7 @@ function App() {
         {/* user routes  */}
         <Route element={<UserLayout />}>
           <Route path="/" element={<Dashboard />} />
-          <Route path="/books" element={<Dashboard />} />
+          <Route path="/books" element={<Book />} />
           <Route path="/my-loans" element={<Dashboard />} />
           <Route path="/my-reservations" element={<Dashboard />} />
           <Route path="/my-fines" element={<Dashboard />} />

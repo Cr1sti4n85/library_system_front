@@ -1,0 +1,21 @@
+export type Book = {
+  id?: number;
+  isbn: string;
+  title: string;
+  author: string;
+  genreId: number;
+  genreName?: string;
+  genreCode?: string;
+  publisher?: string;
+  publicationDate?: string;
+  language?: string;
+  pages?: number;
+  description?: string;
+  totalCopies: number;
+  availableCopies?: number;
+  price?: number;
+  coverImageUrl?: string;
+  active?: boolean;
+  createdAt?: string;
+  updatedAt?: string;
+};
