@@ -3,6 +3,7 @@ import "./App.css";
 import { Dashboard } from "./pages/dashboard/Dashboard";
 import UserLayout from "./pages/user-layout/UserLayout";
 import Book from "./pages/books/Book";
+import BookLoan from "./pages/loans/BookLoan";
 
 function App() {
   return (
@@ -12,7 +13,7 @@ function App() {
         <Route element={<UserLayout />}>
           <Route path="/" element={<Dashboard />} />
           <Route path="/books" element={<Book />} />
-          <Route path="/my-loans" element={<Dashboard />} />
+          <Route path="/my-loans" element={<BookLoan />} />
           <Route path="/my-reservations" element={<Dashboard />} />
           <Route path="/my-fines" element={<Dashboard />} />
           <Route path="/subscriptions" element={<Dashboard />} />

@@ -13,7 +13,7 @@ export type BookLoan = {
   checkoutDate: string;
   dueDate: string;
   remainingDays: number;
-  returnDate: string;
+  returnDate?: string | null;
   renewalCount?: number;
   maxRenewals?: number;
   fineAmount?: number;
