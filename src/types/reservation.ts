@@ -14,10 +14,10 @@ export type Reservation = {
   status: ReservationStatus;
 
   reservedAt?: string;
-  availableAt?: string;
-  availableUntil?: string;
-  fulfilledAt?: string;
-  cancelledAt?: string;
+  availableAt?: string | null;
+  availableUntil?: string | null;
+  fulfilledAt?: string | null;
+  cancelledAt?: string | null;
 
   queuePosition?: number;
 
@@ -27,15 +27,11 @@ export type Reservation = {
 
   createdAt?: string;
   updatedAt?: string;
-
-  isExpired: boolean;
-  canBeCancelled: boolean;
-  hoursUntilExpiry: number;
 };
 
 export type ReservationStatus =
   | "PENDING"
   | "AVAILABLE"
   | "FULFILLED"
-  | "CANCELLED"
+  | "CANCELED"
   | "EXPIRED";

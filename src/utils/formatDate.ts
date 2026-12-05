@@ -1,5 +1,5 @@
 export const formatDate = (date: string) => {
-  const meses = [
+  const months = [
     "enero",
     "febrero",
     "marzo",
@@ -14,7 +14,11 @@ export const formatDate = (date: string) => {
     "diciembre",
   ];
 
-  const [anio, mes, dia] = date.split("-").map(Number);
+  const [year, month, day] = date.split("T")[0].split("-").map(Number);
+  const time = date.split("T")[1];
 
-  return `${dia} de ${meses[mes - 1]}, ${anio}`;
+  if (!time) return `${day} de ${months[month - 1]}, ${year}`;
+
+  const [hour, minute] = time.split(":");
+  return `${day} de ${months[month - 1]}, ${year} ${hour}:${minute}`;
 };
