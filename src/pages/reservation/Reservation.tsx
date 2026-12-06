@@ -2,20 +2,34 @@ import {
   AccessAlarm,
   Book,
   CalendarMonth,
+  Cancel,
   CheckCircle,
+  HourglassBottom,
 } from "@mui/icons-material";
 import { reservations } from "../../data/mockData";
 import { useState } from "react";
 import ReservationCard from "../../components/reservation/ReservationCard";
+import type { Reservation } from "../../types/reservation";
+import { mapReservations } from "../../utils/reservationMapping";
 
 const reservationTabs = [
   { label: "Todas", icon: <Book className="w-5 h-5" /> },
+  { label: "Pendientes", icon: <HourglassBottom className="w-5 h-5" /> },
   { label: "Disponibles", icon: <AccessAlarm className="w-5 h-5" /> },
   { label: "Confirmadas", icon: <CheckCircle className="w-5 h-5" /> },
+  { label: "Expiradas", icon: <Cancel className="w-5 h-5" /> },
 ];
 
 const Reservation = () => {
   const [activeTab, setActiveTab] = useState(0);
+  const [selectedReservations, setSelectedReservations] = useState<
+    Reservation[]
+  >(reservations || []);
+
+  const handleTabChange = (index: number) => {
+    setActiveTab(index);
+    setSelectedReservations(mapReservations(index));
+  };
   return (
     <div className="min-h-screen py-8">
       <div className="px-4 sm:px-6 lg:px-8">
@@ -48,6 +62,7 @@ const Reservation = () => {
               </div>
             </div>
           </div>
+
           {/* Available reservations */}
           <div className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300">
             <div className="flex items-center justify-between">
@@ -88,7 +103,7 @@ const Reservation = () => {
             {reservationTabs.map((tab, index) => (
               <button
                 key={index}
-                onClick={() => setActiveTab(index)}
+                onClick={() => handleTabChange(index)}
                 className={`flex-1 px-6 py-3 font-semibold text-base flex items-center justify-center gap-2 transition-all cursor-pointer
                     ${
                       activeTab === index
@@ -104,11 +119,15 @@ const Reservation = () => {
           </div>
         </div>
         {/* Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {reservations.map((reservation) => (
-            <ReservationCard key={reservation.id} reservation={reservation} />
-          ))}
-        </div>
+        {selectedReservations.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {selectedReservations.map((reservation) => (
+              <ReservationCard key={reservation.id} reservation={reservation} />
+            ))}
+          </div>
+        ) : (
+          <p>No hay resultados</p>
+        )}
       </div>
     </div>
   );
