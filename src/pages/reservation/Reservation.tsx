@@ -9,7 +9,7 @@ import {
 import { reservations } from "../../data/mockData";
 import { useState } from "react";
 import ReservationCard from "../../components/reservation/ReservationCard";
-import type { Reservation } from "../../types/reservation";
+import type { ReservationDTO } from "../../types/reservation";
 import { mapReservations } from "../../utils/reservationMapping";
 
 const reservationTabs = [
@@ -23,7 +23,7 @@ const reservationTabs = [
 const Reservation = () => {
   const [activeTab, setActiveTab] = useState(0);
   const [selectedReservations, setSelectedReservations] = useState<
-    Reservation[]
+    ReservationDTO[]
   >(reservations || []);
 
   const handleTabChange = (index: number) => {

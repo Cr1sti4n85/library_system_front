@@ -1,4 +1,4 @@
-export type Reservation = {
+export type ReservationDTO = {
   id?: number;
 
   userId?: number;
