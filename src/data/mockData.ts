@@ -1,9 +1,10 @@
-import type { Book } from "../types/book";
+import type { BookDTO } from "../types/book";
 import type { BookLoan } from "../types/bookLoan";
 import type { FineDTO } from "../types/fine";
 import type { Genre } from "../types/genre";
 import type { ReservationDTO } from "../types/reservation";
 import type { SubscriptionDTO } from "../types/subscription";
+import type { PageResponse, WishlistItemDTO } from "../types/wishlist";
 
 export const dummyBookLoans: BookLoan[] = [
   {
@@ -112,7 +113,7 @@ export const dummyBookLoans: BookLoan[] = [
   },
 ];
 
-export const dummyBooks: Book[] = [
+export const dummyBooks: BookDTO[] = [
   {
     id: 1,
     isbn: "9780451524935",
@@ -605,4 +606,77 @@ export const dummySubscription: SubscriptionDTO = {
   isExpired: false,
   createdAt: "2026-11-01T00:00:00Z",
   updatedAt: "2026-11-01T00:00:00Z",
+};
+
+//WISHLIST
+export const wishListPage: PageResponse<WishlistItemDTO> = {
+  content: [
+    {
+      id: 1,
+      userId: 5,
+      userFullName: "Alvaro Lecaros",
+      book: {
+        id: 1,
+        isbn: "9780451524935",
+        title: "1984",
+        author: "George Orwell",
+        genreId: 1,
+        genreName: "Ciencia ficción",
+        genreCode: "SCI_FI",
+        publisher: "Signet Classics",
+        publicationDate: "1949-06-08",
+        language: "English",
+        pages: 328,
+        description:
+          "Una novela distópica que presenta una sociedad totalitaria donde el gobierno controla todos los aspectos de la vida de sus ciudadanos.",
+        totalCopies: 10,
+        availableCopies: 7,
+        price: 249.9,
+        coverImageUrl:
+          "https://covers.openlibrary.org/b/isbn/9780451524935-L.jpg",
+        active: true,
+        createdAt: "2026-01-10T10:30:00",
+        updatedAt: "2026-02-15T14:20:00",
+      },
+      createdAt: "2026-01-10T10:30:00",
+      updatedAt: "2026-01-10T10:30:00",
+    },
+    {
+      id: 1,
+      userId: 5,
+      userFullName: "Alvaro Lecaros",
+      book: {
+        id: 3,
+        isbn: "9780743273565",
+        title: "The Great Gatsby",
+        author: "F. Scott Fitzgerald",
+        genreId: 2,
+        genreName: "Ficción",
+        genreCode: "FICTION",
+        publisher: "Scribner",
+        publicationDate: "1925-04-10",
+        language: "English",
+        pages: 180,
+        description:
+          "Una novela que explora el sueño americano, la riqueza y las relaciones sociales durante los años veinte.",
+        totalCopies: 6,
+        availableCopies: 0,
+        price: 199.9,
+        coverImageUrl:
+          "https://covers.openlibrary.org/b/isbn/9780743273565-L.jpg",
+        active: true,
+        createdAt: "2026-01-15T12:00:00",
+        updatedAt: "2026-02-20T16:30:00",
+      },
+      createdAt: "2026-01-10T10:30:00",
+      updatedAt: "2026-01-10T10:30:00",
+    },
+  ],
+  pageNumber: 0,
+  pageSize: 10,
+  totalElements: 2,
+  totalPages: 1,
+  last: true,
+  first: true,
+  empty: false,
 };

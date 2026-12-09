@@ -88,8 +88,8 @@ const Book = () => {
                     onChange={(e) => handleAvailabilityChange(e)}
                   >
                     <MenuItem value={"ALL"}>Todos</MenuItem>
-                    <MenuItem value={"AVAILABLE"}>Twenty</MenuItem>
-                    <MenuItem value={"CHECKED_OUT"}>Thirty</MenuItem>
+                    <MenuItem value={"AVAILABLE"}>Disponible</MenuItem>
+                    <MenuItem value={"CHECKED_OUT"}>Prestado</MenuItem>
                   </Select>
                 </FormControl>
               </div>
