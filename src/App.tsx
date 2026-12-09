@@ -8,6 +8,7 @@ import Reservation from "./pages/reservation/Reservation";
 import Fines from "./pages/fines/Fines";
 import Subscription from "./pages/subscription/Subscription";
 import Wishlist from "./pages/wishlist/Wishlist";
+import Profile from "./pages/profile/Profile";
 
 function App() {
   return (
@@ -22,6 +23,7 @@ function App() {
           <Route path="/my-fines" element={<Fines />} />
           <Route path="/subscriptions" element={<Subscription />} />
           <Route path="/wishlist" element={<Wishlist />} />
+          <Route path="/profile" element={<Profile />} />
         </Route>
       </Routes>
     </>
