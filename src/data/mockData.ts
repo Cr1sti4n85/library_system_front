@@ -3,6 +3,7 @@ import type { BookLoan } from "../types/bookLoan";
 import type { FineDTO } from "../types/fine";
 import type { Genre } from "../types/genre";
 import type { ReservationDTO } from "../types/reservation";
+import type { SubscriptionDTO } from "../types/subscription";
 
 export const dummyBookLoans: BookLoan[] = [
   {
@@ -576,3 +577,32 @@ export const fines: FineDTO[] = [
     updatedAt: "2026-12-03T12:00:00",
   },
 ];
+
+export const dummySubscription: SubscriptionDTO = {
+  id: 1,
+  userId: 1,
+  userName: "Usuario Demo",
+  email: "demo@correo.com",
+  planId: 2,
+  planName: "Plan Básico",
+  planCode: "BASIC_MONTHLY",
+  planDescription:
+    "Plan económico recomendado para usuarios ocasionales que necesitan acceso a una cantidad limitada de libros.",
+  price: 199,
+  currency: "MXN",
+  startDate: "2026-12-25T00:00:00Z",
+  endDate: "2027-01-25T00:00:00Z",
+  isActive: true,
+  maxBooksAllowed: 3,
+  maxDaysPerBook: 15,
+  autoRenew: true,
+  status: "ACTIVE",
+  cancelledAt: null,
+  cancellationReason: null,
+  notes: null,
+  daysRemaining: 24,
+  isValid: true,
+  isExpired: false,
+  createdAt: "2026-11-01T00:00:00Z",
+  updatedAt: "2026-11-01T00:00:00Z",
+};
