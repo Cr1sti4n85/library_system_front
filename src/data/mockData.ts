@@ -4,6 +4,7 @@ import type { FineDTO } from "../types/fine";
 import type { Genre } from "../types/genre";
 import type { ReservationDTO } from "../types/reservation";
 import type { SubscriptionDTO } from "../types/subscription";
+import type { UserProfileDTO } from "../types/userProfile";
 import type { PageResponse, WishlistItemDTO } from "../types/wishlist";
 
 export const dummyBookLoans: BookLoan[] = [
@@ -679,4 +680,14 @@ export const wishListPage: PageResponse<WishlistItemDTO> = {
   last: true,
   first: true,
   empty: false,
+};
+
+export const user: UserProfileDTO = {
+  id: 5,
+  email: "alvaro@gmail.com",
+  phone: "86672360",
+  fullName: "Alvaro Lecaros",
+  role: "ROLE_USER",
+  profileImage: null,
+  lastLogin: "2026-12-09T12:17:51.772145",
 };
