@@ -1,7 +1,8 @@
 import type { Book } from "../types/book";
 import type { BookLoan } from "../types/bookLoan";
+import type { FineDTO } from "../types/fine";
 import type { Genre } from "../types/genre";
-import type { Reservation } from "../types/reservation";
+import type { ReservationDTO } from "../types/reservation";
 
 export const dummyBookLoans: BookLoan[] = [
   {
@@ -390,7 +391,7 @@ export const genres: Genre[] = [
   },
 ];
 
-export const reservations: Reservation[] = [
+export const reservations: ReservationDTO[] = [
   {
     id: 1,
     userId: 12,
@@ -478,5 +479,100 @@ export const reservations: Reservation[] = [
     notes: "Reserva cancelada por el usuario.",
     createdAt: "2026-11-28T16:20:00",
     updatedAt: "2026-12-02T12:00:00",
+  },
+];
+
+export const fines: FineDTO[] = [
+  {
+    id: 1,
+    bookLoanId: 101,
+    userId: 1,
+    paymentIntentId: "pi_3QFine001",
+    bookTitle: "Cien años de soledad",
+    bookIsbn: "9780307474728",
+    username: "cristian",
+    userEmail: "cristian@example.com",
+    type: "OVERDUE",
+    amount: 50.0,
+    status: "PAID",
+    reason: "Devolución tardía del libro.",
+    notes: "Multa pagada mediante Stripe.",
+    waivedByUserId: null,
+    waivedByUsername: null,
+    waivedAt: null,
+    waiverReason: null,
+    paidAt: "2026-11-15T14:30:00",
+    transactionId: "txn_fine_001",
+    createdAt: "2026-11-10T10:00:00",
+    updatedAt: "2026-11-15T14:30:00",
+  },
+  {
+    id: 2,
+    bookLoanId: 102,
+    userId: 1,
+    paymentIntentId: "pi_3QFine002",
+    bookTitle: "El principito",
+    bookIsbn: "9780156012195",
+    username: "cristian",
+    userEmail: "cristian@example.com",
+    type: "DAMAGE",
+    amount: 120.0,
+    status: "PAID",
+    reason: "Daño en la portada del libro.",
+    notes: "Pago realizado correctamente.",
+    waivedByUserId: null,
+    waivedByUsername: null,
+    waivedAt: null,
+    waiverReason: null,
+    paidAt: "2026-11-20T09:15:00",
+    transactionId: "txn_fine_002",
+    createdAt: "2026-11-18T16:00:00",
+    updatedAt: "2026-11-20T09:15:00",
+  },
+  {
+    id: 3,
+    bookLoanId: 103,
+    userId: 1,
+    paymentIntentId: null,
+    bookTitle: "Clean Code",
+    bookIsbn: "9780132350884",
+    username: "cristian",
+    userEmail: "cristian@example.com",
+    type: "OVERDUE",
+    amount: 75.0,
+    status: "PENDING",
+    reason: "Devolución tardía del libro.",
+    notes: "Pendiente de pago.",
+    waivedByUserId: null,
+    waivedByUsername: null,
+    waivedAt: null,
+    waiverReason: null,
+    paidAt: null,
+    transactionId: null,
+    createdAt: "2026-12-01T11:30:00",
+    updatedAt: "2026-12-01T11:30:00",
+  },
+  {
+    id: 4,
+    bookLoanId: 104,
+    userId: 1,
+    paymentIntentId: null,
+    bookTitle: "El código Da Vinci",
+    bookIsbn: "9780307474278",
+    username: "cristian",
+    userEmail: "cristian@example.com",
+    type: "LOSS",
+    amount: 350.0,
+    status: "WAIVED",
+    reason: "Libro reportado como extraviado.",
+    notes: "Multa condonada por el administrador.",
+    waivedByUserId: 2,
+    waivedByUsername: "admin",
+    waivedAt: "2026-12-03T12:00:00",
+    waiverReason: "El usuario presentó evidencia de un incidente justificado.",
+    paidAt: null,
+    transactionId: null,
+    createdAt: "2026-11-25T08:00:00",
+    updatedAt: "2026-12-03T12:00:00",
   },
 ];

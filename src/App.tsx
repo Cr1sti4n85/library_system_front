@@ -5,6 +5,7 @@ import UserLayout from "./pages/user-layout/UserLayout";
 import Book from "./pages/books/Book";
 import BookLoan from "./pages/loans/BookLoan";
 import Reservation from "./pages/reservation/Reservation";
+import Fines from "./pages/fines/Fines";
 
 function App() {
   return (
@@ -16,7 +17,7 @@ function App() {
           <Route path="/books" element={<Book />} />
           <Route path="/my-loans" element={<BookLoan />} />
           <Route path="/my-reservations" element={<Reservation />} />
-          <Route path="/my-fines" element={<Dashboard />} />
+          <Route path="/my-fines" element={<Fines />} />
           <Route path="/subscriptions" element={<Dashboard />} />
           <Route path="/wishlist" element={<Dashboard />} />
         </Route>
