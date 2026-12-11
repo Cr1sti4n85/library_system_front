@@ -7,40 +7,23 @@ import { startIcon } from "./StartIcon";
 import PasswordField from "./PasswordField";
 import { Link } from "react-router";
 import GoogleButton from "./GoogleButton";
+import { inputSx, primaryButtonSx } from "../../utils/sxStyles/authStyles";
+
+type Props = {
+  needsActivation: boolean;
+  activationResent: boolean;
+  setNeedsActivation: React.Dispatch<React.SetStateAction<boolean>>;
+  setActivationResent: React.Dispatch<React.SetStateAction<boolean>>;
+};
 
 const LoginForm = ({
   needsActivation,
   setNeedsActivation,
-}: {
-  needsActivation: boolean;
-  setNeedsActivation: React.Dispatch<React.SetStateAction<boolean>>;
-}) => {
-  const inputSx = {
-    marginBottom: "1rem",
-    "& .MuiOutlinedInput-root": {
-      "&:hover fieldset": { borderColor: "#4f46e5" },
-      "&.Mui-focused fieldset": { borderColor: "#4f46e5" },
-    },
-    "& .MuiInputLabel-root.Mui-focused": { color: "#4f46e5" },
-  };
-
-  const primaryButtonSx = {
-    textTransform: "none",
-    fontWeight: 600,
-    py: 1.2,
-    background: "linear-gradient(to right, #4f46e5, #9333ea)",
-    "&:hover": {
-      background: "linear-gradient(to right, #4338ca, #7e22ce)",
-    },
-    "&.Mui-disabled": {
-      background: "#e5e7eb",
-      color: "#9ca3af",
-    },
-  };
-
+  activationResent,
+  setActivationResent,
+}: Props) => {
   const [loginEmail, setLoginEmail] = useState<string>("");
   const [loginPassword, setLoginPassword] = useState<string>("");
-  const [activationResent, setActivationResent] = useState<boolean>(false);
   const canLogin = loginEmail.trim() !== "" && loginPassword !== "";
   const handleLogin = (e: React.SyntheticEvent) => {
     e.preventDefault();

@@ -4,8 +4,13 @@ import { startIcon } from "./StartIcon";
 import { Email, Person, Phone } from "@mui/icons-material";
 import PasswordField from "./PasswordField";
 import GoogleButton from "./GoogleButton";
+import { inputSx, primaryButtonSx } from "../../utils/sxStyles/authStyles";
 
-const SignupForm = () => {
+type Props = {
+  setRegisteredEmail: React.Dispatch<React.SetStateAction<string | null>>;
+};
+
+const SignupForm = ({ setRegisteredEmail }: Props) => {
   const [fullName, setFullName] = useState<string>("");
   const [email, setEmail] = useState<string>("");
   const [phone, setPhone] = useState<string>("");
@@ -14,7 +19,7 @@ const SignupForm = () => {
   const handleSignup = (e: React.SyntheticEvent) => {
     e.preventDefault();
     //TODO:
-    // setRegisteredEmail(email);
+    setRegisteredEmail(email);
   };
   const passwordsMismatch =
     confirmPassword !== "" && password !== confirmPassword;
@@ -24,27 +29,7 @@ const SignupForm = () => {
     password !== "" &&
     confirmPassword !== "" &&
     password === confirmPassword;
-  const inputSx = {
-    marginBottom: "1rem",
-    "& .MuiOutlinedInput-root": {
-      "&:hover fieldset": { borderColor: "#4f46e5" },
-      "&.Mui-focused fieldset": { borderColor: "#4f46e5" },
-    },
-    "& .MuiInputLabel-root.Mui-focused": { color: "#4f46e5" },
-  };
-  const primaryButtonSx = {
-    textTransform: "none",
-    fontWeight: 600,
-    py: 1.2,
-    background: "linear-gradient(to right, #4f46e5, #9333ea)",
-    "&:hover": {
-      background: "linear-gradient(to right, #4338ca, #7e22ce)",
-    },
-    "&.Mui-disabled": {
-      background: "#e5e7eb",
-      color: "#9ca3af",
-    },
-  };
+
   return (
     <form onSubmit={handleSignup} className="space-y-4">
       <TextField

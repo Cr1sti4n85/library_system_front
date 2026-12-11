@@ -1,40 +1,17 @@
 import { useState } from "react";
-import { Alert, Button, Tab, Tabs } from "@mui/material";
-import { MarkEmailRead, MenuBook } from "@mui/icons-material";
+import { Tab, Tabs } from "@mui/material";
+import { MenuBook } from "@mui/icons-material";
 import LoginForm from "../../components/auth/LoginForm";
 import SignupForm from "../../components/auth/SignupForm";
+import RegistrationMessage from "../../components/auth/RegistrationMessage";
 
-type Mode = "login" | "signup";
-
-const primaryButtonSx = {
-  textTransform: "none",
-  fontWeight: 600,
-  py: 1.2,
-  background: "linear-gradient(to right, #4f46e5, #9333ea)",
-  "&:hover": {
-    background: "linear-gradient(to right, #4338ca, #7e22ce)",
-  },
-  "&.Mui-disabled": {
-    background: "#e5e7eb",
-    color: "#9ca3af",
-  },
-};
-
-const outlinedButtonSx = {
-  textTransform: "none",
-  fontWeight: 600,
-  py: 1.2,
-  borderColor: "#4f46e5",
-  color: "#4f46e5",
-  "&:hover": { borderColor: "#4338ca", bgcolor: "#eef2ff" },
-};
+export type Mode = "login" | "signup";
 
 const Auth = () => {
   const [mode, setMode] = useState<Mode>("login");
 
   const [needsActivation, setNeedsActivation] = useState<boolean>(false);
   const [activationResent, setActivationResent] = useState<boolean>(false);
-
   const [registeredEmail, setRegisteredEmail] = useState<string | null>(null);
 
   const handleModeChange = (_: React.SyntheticEvent, value: Mode) => {
@@ -42,11 +19,6 @@ const Auth = () => {
     setNeedsActivation(false);
     setActivationResent(false);
     setRegisteredEmail(null);
-  };
-
-  const handleResendActivation = () => {
-    // TODO: resend activation email to user
-    setActivationResent(true);
   };
 
   return (
@@ -92,52 +64,25 @@ const Auth = () => {
               <LoginForm
                 needsActivation={needsActivation}
                 setNeedsActivation={setNeedsActivation}
+                activationResent={activationResent}
+                setActivationResent={setActivationResent}
               />
             )}
 
             {/* ---------------- SIGNUP ---------------- */}
-            {mode === "signup" && registeredEmail === null && <SignupForm />}
+            {mode === "signup" && registeredEmail === null && (
+              <SignupForm setRegisteredEmail={setRegisteredEmail} />
+            )}
 
             {/* Succesful signup, ask user to activate account */}
             {mode === "signup" && registeredEmail !== null && (
-              <div className="text-center space-y-4 py-4">
-                <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-indigo-100 text-indigo-600">
-                  <MarkEmailRead sx={{ fontSize: 36 }} />
-                </div>
-                <h2 className="text-xl font-bold text-gray-900">
-                  ¡Revisa tu correo!
-                </h2>
-                <p className="text-sm text-gray-600">
-                  Te enviamos un enlace de activación a{" "}
-                  <strong className="text-gray-900">{registeredEmail}</strong>.
-                  Debes activar tu cuenta antes de poder iniciar sesión.
-                </p>
-                {activationResent && (
-                  <Alert severity="success">
-                    Enviamos un nuevo enlace de activación.
-                  </Alert>
-                )}
-                <div className="flex flex-col gap-2 pt-2">
-                  <Button
-                    variant="outlined"
-                    onClick={handleResendActivation}
-                    sx={outlinedButtonSx}
-                  >
-                    Reenviar correo de activación
-                  </Button>
-                  <Button
-                    variant="contained"
-                    onClick={() => {
-                      setMode("login");
-                      setRegisteredEmail(null);
-                      setActivationResent(false);
-                    }}
-                    sx={primaryButtonSx}
-                  >
-                    Ir a iniciar sesión
-                  </Button>
-                </div>
-              </div>
+              <RegistrationMessage
+                registeredEmail={registeredEmail}
+                activationResent={activationResent}
+                setActivationResent={setActivationResent}
+                setMode={setMode}
+                setRegisteredEmail={setRegisteredEmail}
+              />
             )}
           </div>
         </div>
