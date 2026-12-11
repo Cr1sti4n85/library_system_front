@@ -245,93 +245,95 @@ const Profile = () => {
             </form>
 
             {/* Change Password */}
-            <form
-              onSubmit={handleChangePassword}
-              className="bg-white rounded-xl shadow-md p-6 border border-gray-100"
-            >
-              <h3 className="text-lg font-bold text-gray-900 mb-4 pb-4 border-b border-gray-200">
-                Cambiar contraseña
-              </h3>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <TextField
-                  fullWidth
-                  label="Contraseña actual"
-                  type={showCurrent ? "text" : "password"}
-                  value={currentPassword}
-                  onChange={(e) => setCurrentPassword(e.target.value)}
-                  autoComplete="current-password"
-                  slotProps={{
-                    input: {
-                      startAdornment: (
-                        <InputAdornment position="start">
-                          <Lock className="text-gray-400" />
-                        </InputAdornment>
-                      ),
-                      endAdornment: (
-                        <InputAdornment position="end">
-                          <IconButton
-                            aria-label="Mostrar u ocultar contraseña"
-                            onClick={() => setShowCurrent((v) => !v)}
-                            edge="end"
-                          >
-                            {showCurrent ? <VisibilityOff /> : <Visibility />}
-                          </IconButton>
-                        </InputAdornment>
-                      ),
-                    },
-                  }}
-                  sx={inputSx}
-                />
-                <TextField
-                  fullWidth
-                  label="Nueva contraseña"
-                  type={showNew ? "text" : "password"}
-                  value={newPassword}
-                  onChange={(e) => setNewPassword(e.target.value)}
-                  autoComplete="new-password"
-                  slotProps={{
-                    input: {
-                      startAdornment: (
-                        <InputAdornment position="start">
-                          <Lock className="text-gray-400" />
-                        </InputAdornment>
-                      ),
-                      endAdornment: (
-                        <InputAdornment position="end">
-                          <IconButton
-                            aria-label="Mostrar u ocultar contraseña"
-                            onClick={() => setShowNew((v) => !v)}
-                            edge="end"
-                          >
-                            {showNew ? <VisibilityOff /> : <Visibility />}
-                          </IconButton>
-                        </InputAdornment>
-                      ),
-                    },
-                  }}
-                  sx={inputSx}
-                />
-              </div>
-
-              {!canChangePassword && (currentPassword || newPassword) && (
-                <Alert severity="info" sx={{ mt: 3 }}>
-                  Completa ambos campos para cambiar tu contraseña.
-                </Alert>
-              )}
-
-              <div className="flex justify-end mt-6">
-                <Button
-                  type="submit"
-                  variant="contained"
-                  disabled={!canChangePassword}
-                  startIcon={<Lock />}
-                  sx={primaryButtonSx}
-                >
+            {user.authProvider === "LOCAL" && (
+              <form
+                onSubmit={handleChangePassword}
+                className="bg-white rounded-xl shadow-md p-6 border border-gray-100"
+              >
+                <h3 className="text-lg font-bold text-gray-900 mb-4 pb-4 border-b border-gray-200">
                   Cambiar contraseña
-                </Button>
-              </div>
-            </form>
+                </h3>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <TextField
+                    fullWidth
+                    label="Contraseña actual"
+                    type={showCurrent ? "text" : "password"}
+                    value={currentPassword}
+                    onChange={(e) => setCurrentPassword(e.target.value)}
+                    autoComplete="current-password"
+                    slotProps={{
+                      input: {
+                        startAdornment: (
+                          <InputAdornment position="start">
+                            <Lock className="text-gray-400" />
+                          </InputAdornment>
+                        ),
+                        endAdornment: (
+                          <InputAdornment position="end">
+                            <IconButton
+                              aria-label="Mostrar u ocultar contraseña"
+                              onClick={() => setShowCurrent((v) => !v)}
+                              edge="end"
+                            >
+                              {showCurrent ? <VisibilityOff /> : <Visibility />}
+                            </IconButton>
+                          </InputAdornment>
+                        ),
+                      },
+                    }}
+                    sx={inputSx}
+                  />
+                  <TextField
+                    fullWidth
+                    label="Nueva contraseña"
+                    type={showNew ? "text" : "password"}
+                    value={newPassword}
+                    onChange={(e) => setNewPassword(e.target.value)}
+                    autoComplete="new-password"
+                    slotProps={{
+                      input: {
+                        startAdornment: (
+                          <InputAdornment position="start">
+                            <Lock className="text-gray-400" />
+                          </InputAdornment>
+                        ),
+                        endAdornment: (
+                          <InputAdornment position="end">
+                            <IconButton
+                              aria-label="Mostrar u ocultar contraseña"
+                              onClick={() => setShowNew((v) => !v)}
+                              edge="end"
+                            >
+                              {showNew ? <VisibilityOff /> : <Visibility />}
+                            </IconButton>
+                          </InputAdornment>
+                        ),
+                      },
+                    }}
+                    sx={inputSx}
+                  />
+                </div>
+
+                {!canChangePassword && (currentPassword || newPassword) && (
+                  <Alert severity="info" sx={{ mt: 3 }}>
+                    Completa ambos campos para cambiar tu contraseña.
+                  </Alert>
+                )}
+
+                <div className="flex justify-end mt-6">
+                  <Button
+                    type="submit"
+                    variant="contained"
+                    disabled={!canChangePassword}
+                    startIcon={<Lock />}
+                    sx={primaryButtonSx}
+                  >
+                    Cambiar contraseña
+                  </Button>
+                </div>
+              </form>
+            )}
           </section>
         </div>
       </div>
