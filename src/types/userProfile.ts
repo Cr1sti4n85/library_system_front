@@ -5,5 +5,7 @@ export type UserProfileDTO = {
   fullName: string;
   profileImage?: string | null;
   role: "ROLE_USER" | "ROLE_ADMIN";
+  authProvider: "LOCAL" | "GOOGLE";
+  isActive: boolean;
   lastLogin: string;
 };

@@ -9,6 +9,7 @@ import Fines from "./pages/fines/Fines";
 import Subscription from "./pages/subscription/Subscription";
 import Wishlist from "./pages/wishlist/Wishlist";
 import Profile from "./pages/profile/Profile";
+import Auth from "./pages/auth/Auth";
 
 function App() {
   return (
@@ -25,6 +26,7 @@ function App() {
           <Route path="/wishlist" element={<Wishlist />} />
           <Route path="/profile" element={<Profile />} />
         </Route>
+        <Route path="/auth" element={<Auth />} />
       </Routes>
     </>
   );

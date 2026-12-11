@@ -689,5 +689,7 @@ export const user: UserProfileDTO = {
   fullName: "Alvaro Lecaros",
   role: "ROLE_USER",
   profileImage: null,
+  authProvider: "GOOGLE",
+  isActive: false,
   lastLogin: "2026-12-09T12:17:51.772145",
 };
