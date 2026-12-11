@@ -10,6 +10,7 @@ import Subscription from "./pages/subscription/Subscription";
 import Wishlist from "./pages/wishlist/Wishlist";
 import Profile from "./pages/profile/Profile";
 import Auth from "./pages/auth/Auth";
+import ForgotPassword from "./pages/forgot-password/ForgotPassword";
 
 function App() {
   return (
@@ -27,6 +28,7 @@ function App() {
           <Route path="/profile" element={<Profile />} />
         </Route>
         <Route path="/auth" element={<Auth />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
       </Routes>
     </>
   );
