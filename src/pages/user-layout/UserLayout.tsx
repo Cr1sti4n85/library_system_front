@@ -1,8 +1,8 @@
 import { Box, Toolbar } from "@mui/material";
 import { Outlet } from "react-router";
 import { drawerWidth } from "../../utils/constants";
-import UserSidebar from "../../components/user-layout/UserSidebar";
-import Navbar from "../../components/user-layout/Navbar";
+import UserSidebar from "../../features/user-layout/components/UserSidebar";
+import Navbar from "../../features/user-layout/components/Navbar";
 
 const UserLayout = () => {
   return (

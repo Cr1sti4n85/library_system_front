@@ -1,5 +1,5 @@
 import { Box, Drawer } from "@mui/material";
-import { drawerWidth } from "../../utils/constants";
+import { drawerWidth } from "../../../utils/constants";
 import SidebarDrawer from "./SidebarDrawer";
 
 const UserSidebar = () => {

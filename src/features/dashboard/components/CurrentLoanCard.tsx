@@ -1,5 +1,5 @@
 import { AccessTime } from "@mui/icons-material";
-import type { BookLoan } from "../../types/bookLoan";
+import type { BookLoan } from "../../../types/bookLoan";
 import GetStatusChip from "./GetStatusChip";
 import { Button, Chip } from "@mui/material";
 

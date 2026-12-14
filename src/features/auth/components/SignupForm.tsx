@@ -4,7 +4,7 @@ import { startIcon } from "./StartIcon";
 import { Email, Person, Phone } from "@mui/icons-material";
 import PasswordField from "./PasswordField";
 import GoogleButton from "./GoogleButton";
-import { inputSx, primaryButtonSx } from "../../utils/sxStyles/authStyles";
+import { inputSx, primaryButtonSx } from "../../../utils/sxStyles/authStyles";
 
 type Props = {
   setRegisteredEmail: React.Dispatch<React.SetStateAction<string | null>>;

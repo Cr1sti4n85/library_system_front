@@ -1,12 +1,12 @@
 import { AutoAwesome } from "@mui/icons-material";
-import StatsCard from "../../components/dashboard/StatsCard";
-import { StatsConfig } from "../../components/dashboard/StatsConfig";
+import StatsCard from "../../features/dashboard/components/StatsCard";
+import { StatsConfig } from "../../features/dashboard/components/StatsConfig";
 import { Box, LinearProgress, Tab, Tabs } from "@mui/material";
 import { useState } from "react";
-import CurrentLoans from "../../components/dashboard/CurrentLoans";
-import Reservations from "../../components/dashboard/Reservations";
-import ReadingHistory from "../../components/dashboard/ReadingHistory";
-import Recommendations from "../../components/dashboard/Recommendations";
+import CurrentLoans from "../../features/dashboard/components/CurrentLoans";
+import Reservations from "../../features/dashboard/components/Reservations";
+import ReadingHistory from "../../features/dashboard/components/ReadingHistory";
+import Recommendations from "../../features/dashboard/components/Recommendations";
 
 export const Dashboard = () => {
   const [activeTab, setActiveTab] = useState<number>(0);

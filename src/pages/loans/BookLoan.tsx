@@ -2,7 +2,7 @@ import { Box, Card, Tab, Tabs } from "@mui/material";
 import { loanTabs } from "../../utils/constants";
 import { useState } from "react";
 import { dummyBookLoans } from "../../data/mockData";
-import LoanCard from "../../components/loan/LoanCard";
+import LoanCard from "../../features/loan/components/LoanCard";
 
 const BookLoan = () => {
   const [activeTab, setActiveTab] = useState(0);

@@ -4,12 +4,12 @@ import {
   LibraryBooks,
   TrendingUp,
 } from "@mui/icons-material";
-import type { BookLoan } from "../../types/bookLoan";
-import type { Reservation } from "../../types/reservation";
+import type { BookLoan } from "../../../types/bookLoan";
+import type { ReservationDTO } from "../../../types/reservation";
 
 type StateConfigProps = {
   myLoans: BookLoan[];
-  reservations: Reservation[];
+  reservations: ReservationDTO[];
   stats: number[];
 };
 

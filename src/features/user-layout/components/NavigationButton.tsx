@@ -1,5 +1,5 @@
 import { alpha, ListItemButton, ListItemIcon } from "@mui/material";
-import type { NavigationItem } from "../../types/navigationItem";
+import type { NavigationItem } from "../../../types/navigationItem";
 
 const NavigationButton = ({
   item,

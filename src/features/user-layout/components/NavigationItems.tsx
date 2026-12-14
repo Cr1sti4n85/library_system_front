@@ -8,7 +8,7 @@ import {
   CardMembership,
   Favorite,
 } from "@mui/icons-material";
-import type { NavigationItem } from "../../types/navigationItem";
+import type { NavigationItem } from "../../../types/navigationItem";
 
 export const navigationItems: NavigationItem[] = [
   {

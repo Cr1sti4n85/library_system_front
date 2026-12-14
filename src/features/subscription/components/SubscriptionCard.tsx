@@ -18,10 +18,10 @@ import {
 import type {
   SubscriptionDTO,
   SubscriptionStatus,
-} from "../../types/subscription";
-import { formatDate } from "../../utils/formatDate";
+} from "../../../types/subscription";
+import { formatDate } from "../../../utils/formatDate";
 import { DateItem } from "./DateItem";
-import { formatPrice } from "../../utils/formatPrice";
+import { formatPrice } from "../../../utils/formatPrice";
 
 const CUSTOMER_PORTAL_URL = import.meta.env.VITE_CUSTOMER_PORTAL_URL as string;
 

@@ -8,9 +8,9 @@ import {
   Avatar,
 } from "@mui/material";
 import IconButton from "@mui/material/IconButton";
-import { drawerWidth } from "../../utils/constants";
+import { drawerWidth } from "../../../utils/constants";
 import { Contrast, Menu, Notifications, Search } from "@mui/icons-material";
-import { useIsActive } from "../../hooks/useIsActive";
+import { useIsActive } from "../../../hooks/useIsActive";
 
 import { navigationItems } from "./NavigationItems";
 

@@ -5,7 +5,7 @@ import {
   Gavel,
   HourglassBottom,
 } from "@mui/icons-material";
-import FineCard from "../../components/fine/FineCard";
+import FineCard from "../../features/fine/components/FineCard";
 import type { FineDTO } from "../../types/fine";
 import { fines } from "../../data/mockData";
 

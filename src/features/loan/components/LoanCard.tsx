@@ -6,7 +6,7 @@ import {
   Divider,
   Typography,
 } from "@mui/material";
-import type { BookLoan } from "../../types/bookLoan";
+import type { BookLoan } from "../../../types/bookLoan";
 import {
   AssignmentReturn,
   CalendarToday,
@@ -14,7 +14,7 @@ import {
   Numbers,
   Person,
 } from "@mui/icons-material";
-import { formatDate } from "../../utils/formatDate";
+import { formatDate } from "../../../utils/formatDate";
 import { useNavigate } from "react-router";
 
 const LoanCard = ({ loan }: { loan: BookLoan }) => {
