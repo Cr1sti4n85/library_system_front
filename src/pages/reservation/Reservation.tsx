@@ -8,7 +8,7 @@ import {
 } from "@mui/icons-material";
 import { reservations } from "../../data/mockData";
 import { useState } from "react";
-import ReservationCard from "../../components/reservation/ReservationCard";
+import ReservationCard from "../../features/reservation/components/ReservationCard";
 import type { ReservationDTO } from "../../types/reservation";
 import { mapReservations } from "../../utils/reservationMapping";
 

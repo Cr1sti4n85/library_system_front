@@ -1,13 +1,13 @@
 import { useState } from "react";
-import { user } from "../../data/mockData";
-import type { UserProfileDTO } from "../../types/userProfile";
+import { user } from "../../../data/mockData";
+import type { UserProfileDTO } from "../../../types/userProfile";
 import { Alert, Button, Divider, TextField } from "@mui/material";
 import { Email, MailOutlined } from "@mui/icons-material";
 import { startIcon } from "./StartIcon";
 import PasswordField from "./PasswordField";
 import { Link } from "react-router";
 import GoogleButton from "./GoogleButton";
-import { inputSx, primaryButtonSx } from "../../utils/sxStyles/authStyles";
+import { inputSx, primaryButtonSx } from "../../../utils/sxStyles/authStyles";
 
 type Props = {
   needsActivation: boolean;

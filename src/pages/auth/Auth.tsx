@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Tab, Tabs } from "@mui/material";
 import { MenuBook } from "@mui/icons-material";
-import LoginForm from "../../components/auth/LoginForm";
-import SignupForm from "../../components/auth/SignupForm";
-import RegistrationMessage from "../../components/auth/RegistrationMessage";
+import LoginForm from "../../features/auth/components/LoginForm";
+import SignupForm from "../../features/auth/components/SignupForm";
+import RegistrationMessage from "../../features/auth/components/RegistrationMessage";
 
 export type Mode = "login" | "signup";
 

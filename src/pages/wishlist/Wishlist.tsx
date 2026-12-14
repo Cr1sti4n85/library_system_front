@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Alert, CircularProgress, Pagination } from "@mui/material";
 import { FavoriteBorder } from "@mui/icons-material";
-import WishlistCard from "../../components/wishlist/WishlistCard";
+import WishlistCard from "../../features/wishlist/components/WishlistCard";
 
 import type { PageResponse, WishlistItemDTO } from "../../types/wishlist";
 import type { BookDTO } from "../../types/book";

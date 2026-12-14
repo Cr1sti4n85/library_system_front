@@ -1,5 +1,5 @@
 import CurrentLoanCard from "./CurrentLoanCard";
-import { dummyBookLoans } from "../../data/mockData";
+import { dummyBookLoans } from "../../../data/mockData";
 
 const CurrentLoans = () => {
   return (

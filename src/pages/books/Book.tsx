@@ -4,11 +4,11 @@ import MenuItem from "@mui/material/MenuItem";
 import FormControl from "@mui/material/FormControl";
 import type { SelectChangeEvent } from "@mui/material/Select";
 import Select from "@mui/material/Select";
-import GenreFilter from "../../components/book/GenreFilter";
+import GenreFilter from "../../features/book/components/GenreFilter";
 import { dummyBooks, genres } from "../../data/mockData";
 import { InputAdornment, TextField } from "@mui/material";
 import { Search, Sort } from "@mui/icons-material";
-import BookCard from "../../components/book/BookCard";
+import BookCard from "../../features/book/components/BookCard";
 
 const Book = () => {
   const [selectedGenreId, setSelectedGenreId] = useState<number | null>(null);

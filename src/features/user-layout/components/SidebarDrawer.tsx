@@ -13,7 +13,7 @@ import { MenuBook } from "@mui/icons-material";
 import { navigationItems, secondaryItems } from "./NavigationItems";
 import { useNavigate } from "react-router";
 import LogoutButton from "./LogoutButton";
-import { useIsActive } from "../../hooks/useIsActive";
+import { useIsActive } from "../../../hooks/useIsActive";
 
 const SidebarDrawer = () => {
   const navigate = useNavigate();

@@ -1,10 +1,10 @@
 import { MarkEmailRead } from "@mui/icons-material";
 import { Alert, Button } from "@mui/material";
-import type { Mode } from "../../pages/auth/Auth";
+import type { Mode } from "../../../pages/auth/Auth";
 import {
   outlinedButtonSx,
   primaryButtonSx,
-} from "../../utils/sxStyles/authStyles";
+} from "../../../utils/sxStyles/authStyles";
 
 type Props = {
   registeredEmail: string | null;

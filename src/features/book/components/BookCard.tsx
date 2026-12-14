@@ -1,5 +1,5 @@
 import { Person } from "@mui/icons-material";
-import type { BookDTO } from "../../types/book";
+import type { BookDTO } from "../../../types/book";
 import { Button } from "@mui/material";
 
 const BookCard = ({ book }: { book: BookDTO }) => {

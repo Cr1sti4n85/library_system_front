@@ -10,10 +10,10 @@ import {
 import type {
   ReservationDTO,
   ReservationStatus,
-} from "../../types/reservation";
-import { getStatusColor } from "../../utils/getStatusColor";
+} from "../../../types/reservation";
+import { getStatusColor } from "../../../utils/getStatusColor";
 import { Divider } from "@mui/material";
-import { formatDate } from "../../utils/formatDate";
+import { formatDate } from "../../../utils/formatDate";
 
 const ReservationCard = ({ reservation }: { reservation: ReservationDTO }) => {
   const statusColor = getStatusColor(reservation.status);

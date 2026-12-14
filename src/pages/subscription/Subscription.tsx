@@ -2,7 +2,7 @@ import { Card, CardContent, Typography } from "@mui/material";
 
 import type {} from "../../types/subscription";
 import { dummySubscription } from "../../data/mockData";
-import { SubscriptionCard } from "../../components/subscription/SubscriptionCard";
+import { SubscriptionCard } from "../../features/subscription/components/SubscriptionCard";
 
 const Subscription = () => {
   const subscription = dummySubscription;

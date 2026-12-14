@@ -10,8 +10,8 @@ import {
   Report,
 } from "@mui/icons-material";
 import { Divider } from "@mui/material";
-import { formatDate } from "../../utils/formatDate";
-import type { FineDTO, FineStatus, FineType } from "../../types/fine";
+import { formatDate } from "../../../utils/formatDate";
+import type { FineDTO, FineStatus, FineType } from "../../../types/fine";
 
 const statusStyles: Record<
   FineStatus,
