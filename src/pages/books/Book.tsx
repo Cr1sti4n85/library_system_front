@@ -5,12 +5,15 @@ import FormControl from "@mui/material/FormControl";
 import type { SelectChangeEvent } from "@mui/material/Select";
 import Select from "@mui/material/Select";
 import GenreFilter from "../../features/book/components/GenreFilter";
-import { dummyBooks, genres } from "../../data/mockData";
-import { InputAdornment, TextField } from "@mui/material";
+import { genres } from "../../data/mockData";
+import { InputAdornment, Pagination, TextField } from "@mui/material";
 import { Search, Sort } from "@mui/icons-material";
 import BookCard from "../../features/book/components/BookCard";
+import useGetBooks from "../../features/book/hooks/useGetBooks";
 
 const Book = () => {
+  const { booksData } = useGetBooks();
+  const [page, setPage] = useState<number>(0);
   const [selectedGenreId, setSelectedGenreId] = useState<number | null>(null);
   const [availability, setAvailability] = useState<string>("ALL");
   const [searchTerm, setSearchTerm] = useState<string>("");
@@ -24,6 +27,11 @@ const Book = () => {
       const genreId = Number(event.target.value);
       setSelectedGenreId(genreId);
     }
+  };
+
+  const handlePageChange = (_: React.ChangeEvent<unknown>, value: number) => {
+    setPage(value - 1);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handleAvailabilityChange = (event: SelectChangeEvent) => {
@@ -45,6 +53,8 @@ const Book = () => {
   ) => {
     setSearchTerm(event.target.value);
   };
+
+  const items = booksData?.content ?? [];
 
   return (
     <div className="min-h-screen bg-linear-to-br from-indigo-50 via-white to-purple-50">
@@ -161,10 +171,27 @@ const Book = () => {
               </div>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {dummyBooks.map((book) => (
+              {items.map((book) => (
                 <BookCard key={book.id} book={book} />
               ))}
             </div>
+            {(booksData?.totalPages ?? 0) > 1 && (
+              <div className="flex justify-center pt-4">
+                <Pagination
+                  count={booksData?.totalPages}
+                  page={page + 1}
+                  onChange={handlePageChange}
+                  shape="rounded"
+                  sx={{
+                    "& .MuiPaginationItem-root.Mui-selected": {
+                      bgcolor: "#4f46e5",
+                      color: "#fff",
+                      "&:hover": { bgcolor: "#4338ca" },
+                    },
+                  }}
+                />
+              </div>
+            )}
           </section>
         </div>
       </div>

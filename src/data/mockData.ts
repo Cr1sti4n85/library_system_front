@@ -2,10 +2,11 @@ import type { BookDTO } from "../types/book";
 import type { BookLoan } from "../types/bookLoan";
 import type { FineDTO } from "../types/fine";
 import type { Genre } from "../types/genre";
+import type { PageResponse } from "../types/pageResponse";
 import type { ReservationDTO } from "../types/reservation";
 import type { SubscriptionDTO } from "../types/subscription";
 import type { UserProfileDTO } from "../types/userProfile";
-import type { PageResponse, WishlistItemDTO } from "../types/wishlist";
+import type { WishlistItemDTO } from "../types/wishlist";
 
 export const dummyBookLoans: BookLoan[] = [
   {
