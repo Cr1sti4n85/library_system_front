@@ -1,13 +1,13 @@
 import { useState } from "react";
-import { user } from "../../../data/mockData";
 import type { UserProfileDTO } from "../../../types/userProfile";
 import { Alert, Button, Divider, TextField } from "@mui/material";
 import { Email, MailOutlined } from "@mui/icons-material";
 import { startIcon } from "./StartIcon";
 import PasswordField from "./PasswordField";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import GoogleButton from "./GoogleButton";
 import { inputSx, primaryButtonSx } from "../../../utils/sxStyles/authStyles";
+import { useLogin } from "../hooks/useLogin";
 
 type Props = {
   needsActivation: boolean;
@@ -22,13 +22,19 @@ const LoginForm = ({
   activationResent,
   setActivationResent,
 }: Props) => {
+  const navigate = useNavigate();
   const [loginEmail, setLoginEmail] = useState<string>("");
   const [loginPassword, setLoginPassword] = useState<string>("");
   const canLogin = loginEmail.trim() !== "" && loginPassword !== "";
+
+  const { signIn, isPending } = useLogin();
+
   const handleLogin = (e: React.SyntheticEvent) => {
     e.preventDefault();
-    // TODO:
-    handleLoginSuccess(user); //mock user
+    signIn(
+      { email: loginEmail, password: loginPassword },
+      { onSuccess: handleLoginSuccess },
+    );
   };
 
   const handleLoginSuccess = (user: UserProfileDTO) => {
@@ -36,8 +42,9 @@ const LoginForm = ({
       setNeedsActivation(true);
       setActivationResent(false);
       return;
+    } else {
+      navigate("/");
     }
-    // TODO: save session and redirect
   };
   const handleResendActivation = () => {
     // TODO: resend activation email to user
@@ -112,7 +119,7 @@ const LoginForm = ({
         disabled={!canLogin}
         sx={primaryButtonSx}
       >
-        Iniciar sesión
+        {isPending ? "Entrando" : "Iniciar sesión"}
       </Button>
 
       <Divider sx={{ color: "#9ca3af", fontSize: 14 }}>o</Divider>

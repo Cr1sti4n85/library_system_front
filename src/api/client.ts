@@ -28,7 +28,7 @@ API.interceptors.response.use(
     if (!response) return Promise.reject(error);
 
     const { data, status } = response as AxiosResponse;
-    if (status === 401) {
+    if (status === 401 && data.type === "UNAUTHORIZED") {
       try {
         await TokenRefreshClient.post("/api/auth/refresh");
         if (config) {
