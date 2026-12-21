@@ -3,9 +3,10 @@ import { Alert, CircularProgress, Pagination } from "@mui/material";
 import { FavoriteBorder } from "@mui/icons-material";
 import WishlistCard from "../../features/wishlist/components/WishlistCard";
 
-import type { PageResponse, WishlistItemDTO } from "../../types/wishlist";
+import type { WishlistItemDTO } from "../../types/wishlist";
 import type { BookDTO } from "../../types/book";
 import { wishListPage } from "../../data/mockData";
+import type { PageResponse } from "../../types/pageResponse";
 
 const Wishlist = () => {
   // El backend usa páginas base 0; el componente Pagination de MUI usa base 1.
