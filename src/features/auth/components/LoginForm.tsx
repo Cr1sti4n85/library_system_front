@@ -1,13 +1,15 @@
 import { useState } from "react";
-import { user } from "../../../data/mockData";
-import type { UserProfileDTO } from "../../../types/userProfile";
 import { Alert, Button, Divider, TextField } from "@mui/material";
 import { Email, MailOutlined } from "@mui/icons-material";
 import { startIcon } from "./StartIcon";
 import PasswordField from "./PasswordField";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import GoogleButton from "./GoogleButton";
 import { inputSx, primaryButtonSx } from "../../../utils/sxStyles/authStyles";
+import { useLogin } from "../hooks/useLogin";
+import { toast } from "react-toastify";
+import { LoginError } from "../LoginError";
+import { useSendActivation } from "../hooks/useSendActivation";
 
 type Props = {
   needsActivation: boolean;
@@ -22,25 +24,37 @@ const LoginForm = ({
   activationResent,
   setActivationResent,
 }: Props) => {
+  const navigate = useNavigate();
   const [loginEmail, setLoginEmail] = useState<string>("");
   const [loginPassword, setLoginPassword] = useState<string>("");
   const canLogin = loginEmail.trim() !== "" && loginPassword !== "";
+
+  const { signIn, isPending: isLoginIn } = useLogin();
+  const { resend, isPending: isResending } = useSendActivation();
+
   const handleLogin = (e: React.SyntheticEvent) => {
     e.preventDefault();
-    // TODO:
-    handleLoginSuccess(user); //mock user
+    signIn(
+      { email: loginEmail, password: loginPassword },
+      {
+        onSuccess: handleLoginSuccess,
+        onError: (error) => {
+          if (error instanceof LoginError && error.type === "BAD_CREDENTIALS") {
+            toast.error("Credenciales inválidas");
+          } else {
+            setNeedsActivation(true);
+            setActivationResent(false);
+          }
+        },
+      },
+    );
   };
 
-  const handleLoginSuccess = (user: UserProfileDTO) => {
-    if (!user.isActive) {
-      setNeedsActivation(true);
-      setActivationResent(false);
-      return;
-    }
-    // TODO: save session and redirect
+  const handleLoginSuccess = () => {
+    navigate("/");
   };
   const handleResendActivation = () => {
-    // TODO: resend activation email to user
+    resend({ email: loginEmail });
     setActivationResent(true);
   };
   return (
@@ -57,7 +71,7 @@ const LoginForm = ({
                 onClick={handleResendActivation}
                 sx={{ textTransform: "none", fontWeight: 600 }}
               >
-                Reenviar
+                {isResending ? "Enviando" : "Enviar"}
               </Button>
             )
           }
@@ -112,7 +126,7 @@ const LoginForm = ({
         disabled={!canLogin}
         sx={primaryButtonSx}
       >
-        Iniciar sesión
+        {isLoginIn ? "Entrando" : "Iniciar sesión"}
       </Button>
 
       <Divider sx={{ color: "#9ca3af", fontSize: 14 }}>o</Divider>

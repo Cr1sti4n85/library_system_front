@@ -23,9 +23,10 @@ const PasswordField = ({
   label: string;
   value: string;
   onChange: (value: string) => void;
-  autoComplete: string;
+  autoComplete?: string;
   error?: boolean;
   helperText?: string;
+  disabled?: boolean;
 }) => {
   const [show, setShow] = useState<boolean>(false);
   return (

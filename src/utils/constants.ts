@@ -8,3 +8,5 @@ export const loanTabs = [
   { label: "Perdidos", value: "LOST" },
   { label: "Dañados", value: "DAMAGED" },
 ];
+
+export const REDIRECT_SECONDS = 5;

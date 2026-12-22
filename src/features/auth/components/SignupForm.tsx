@@ -5,6 +5,9 @@ import { Email, Person, Phone } from "@mui/icons-material";
 import PasswordField from "./PasswordField";
 import GoogleButton from "./GoogleButton";
 import { inputSx, primaryButtonSx } from "../../../utils/sxStyles/authStyles";
+import { parseRegisteredUser } from "../../../schemas/registerSchema";
+import { toast } from "react-toastify";
+import { useSignup } from "../hooks/useSignup";
 
 type Props = {
   setRegisteredEmail: React.Dispatch<React.SetStateAction<string | null>>;
@@ -16,10 +19,33 @@ const SignupForm = ({ setRegisteredEmail }: Props) => {
   const [phone, setPhone] = useState<string>("");
   const [password, setPassword] = useState<string>("");
   const [confirmPassword, setConfirmPassword] = useState<string>("");
+  const { signUp } = useSignup();
+
   const handleSignup = (e: React.SyntheticEvent) => {
     e.preventDefault();
-    //TODO:
-    setRegisteredEmail(email);
+    const result = parseRegisteredUser({
+      fullName,
+      email,
+      phone: phone || undefined,
+      password,
+    });
+    if (result.error && result.errors) {
+      toast.error(result.errors[0].message);
+      return;
+    }
+    signUp(
+      {
+        fullName,
+        email,
+        phone,
+        password,
+      },
+      {
+        onSuccess: () => {
+          setRegisteredEmail(email);
+        },
+      },
+    );
   };
   const passwordsMismatch =
     confirmPassword !== "" && password !== confirmPassword;
