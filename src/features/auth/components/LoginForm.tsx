@@ -1,5 +1,4 @@
 import { useState } from "react";
-import type { UserProfileDTO } from "../../../types/userProfile";
 import { Alert, Button, Divider, TextField } from "@mui/material";
 import { Email, MailOutlined } from "@mui/icons-material";
 import { startIcon } from "./StartIcon";
@@ -8,6 +7,8 @@ import { Link, useNavigate } from "react-router";
 import GoogleButton from "./GoogleButton";
 import { inputSx, primaryButtonSx } from "../../../utils/sxStyles/authStyles";
 import { useLogin } from "../hooks/useLogin";
+import { toast } from "react-toastify";
+import { LoginError } from "../LoginError";
 
 type Props = {
   needsActivation: boolean;
@@ -33,18 +34,22 @@ const LoginForm = ({
     e.preventDefault();
     signIn(
       { email: loginEmail, password: loginPassword },
-      { onSuccess: handleLoginSuccess },
+      {
+        onSuccess: handleLoginSuccess,
+        onError: (error) => {
+          if (error instanceof LoginError && error.type === "BAD_CREDENTIALS") {
+            toast.error("Credenciales inválidas");
+          } else {
+            setNeedsActivation(true);
+            setActivationResent(false);
+          }
+        },
+      },
     );
   };
 
-  const handleLoginSuccess = (user: UserProfileDTO) => {
-    if (!user.isActive) {
-      setNeedsActivation(true);
-      setActivationResent(false);
-      return;
-    } else {
-      navigate("/");
-    }
+  const handleLoginSuccess = () => {
+    navigate("/");
   };
   const handleResendActivation = () => {
     // TODO: resend activation email to user
