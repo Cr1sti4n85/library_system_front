@@ -9,6 +9,7 @@ import { inputSx, primaryButtonSx } from "../../../utils/sxStyles/authStyles";
 import { useLogin } from "../hooks/useLogin";
 import { toast } from "react-toastify";
 import { LoginError } from "../LoginError";
+import { useSendActivation } from "../hooks/useSendActivation";
 
 type Props = {
   needsActivation: boolean;
@@ -28,7 +29,8 @@ const LoginForm = ({
   const [loginPassword, setLoginPassword] = useState<string>("");
   const canLogin = loginEmail.trim() !== "" && loginPassword !== "";
 
-  const { signIn, isPending } = useLogin();
+  const { signIn, isPending: isLoginIn } = useLogin();
+  const { resend, isPending: isResending } = useSendActivation();
 
   const handleLogin = (e: React.SyntheticEvent) => {
     e.preventDefault();
@@ -52,7 +54,7 @@ const LoginForm = ({
     navigate("/");
   };
   const handleResendActivation = () => {
-    // TODO: resend activation email to user
+    resend({ email: loginEmail });
     setActivationResent(true);
   };
   return (
@@ -69,7 +71,7 @@ const LoginForm = ({
                 onClick={handleResendActivation}
                 sx={{ textTransform: "none", fontWeight: 600 }}
               >
-                Reenviar
+                {isResending ? "Enviando" : "Enviar"}
               </Button>
             )
           }
@@ -124,7 +126,7 @@ const LoginForm = ({
         disabled={!canLogin}
         sx={primaryButtonSx}
       >
-        {isPending ? "Entrando" : "Iniciar sesión"}
+        {isLoginIn ? "Entrando" : "Iniciar sesión"}
       </Button>
 
       <Divider sx={{ color: "#9ca3af", fontSize: 14 }}>o</Divider>
