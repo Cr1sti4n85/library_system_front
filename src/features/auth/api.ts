@@ -1,6 +1,20 @@
 import API from "../../api/client";
+import type { LoginRequest } from "../../types/loginDto";
+import type {
+  RegisterRequest,
+  RegisterResponse,
+} from "../../types/registerDtos";
 import type { UserProfileDTO } from "../../types/userProfile";
-import type { LoginRequest } from "./hooks/useLogin";
+
+export const signup = async (
+  request: RegisterRequest,
+): Promise<RegisterResponse> => {
+  const response = await API.post<RegisterResponse>(
+    `/api/auth/signup`,
+    request,
+  );
+  return response.data;
+};
 
 export const login = async (request: LoginRequest): Promise<UserProfileDTO> => {
   const response = await API.post<UserProfileDTO>(`/api/auth/login`, request);

@@ -1,10 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
 import { login } from "../api";
-
-export type LoginRequest = {
-  email: string;
-  password: string;
-};
+import type { LoginRequest } from "../../../types/loginDto";
 
 export const useLogin = () => {
   const { mutate: signIn, ...rest } = useMutation({
