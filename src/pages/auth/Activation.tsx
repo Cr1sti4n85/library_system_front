@@ -4,10 +4,9 @@ import { Button, CircularProgress } from "@mui/material";
 import { CheckCircle, ErrorOutlineOutlined } from "@mui/icons-material";
 import { useActivate } from "../../features/auth/hooks/useActivate";
 import { toast } from "react-toastify";
+import { REDIRECT_SECONDS } from "../../utils/constants";
 
 type Status = "loading" | "success" | "error";
-
-const REDIRECT_SECONDS = 5;
 
 const Activation = () => {
   const { token } = useParams<{ token: string }>();

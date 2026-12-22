@@ -8,17 +8,25 @@ import {
   MarkEmailRead,
 } from "@mui/icons-material";
 import { buttonSx, textFieldSx } from "../../utils/sxStyles/forgotPassStyles";
+import { useForgotPass } from "../../features/auth/hooks/useForgotPass";
 
 const ForgotPassword = () => {
   const [email, setEmail] = useState<string>("");
   const [sent, setSent] = useState<boolean>(false);
+  const { forgot } = useForgotPass();
 
   const canSubmit = email.trim() !== "" && email.includes("@");
 
   const handleSubmit = (e: React.SyntheticEvent) => {
     e.preventDefault();
-    // TODO:
-    setSent(true);
+    forgot(
+      { email },
+      {
+        onSuccess: () => {
+          setSent(true);
+        },
+      },
+    );
   };
 
   return (
@@ -103,7 +111,7 @@ const ForgotPassword = () => {
 
           <div className="mt-6 pt-4 border-t border-gray-200 text-center">
             <Link
-              to="/login"
+              to="/auth"
               className="inline-flex items-center gap-1 text-sm font-medium text-indigo-600 hover:text-indigo-800 transition-colors"
             >
               <ArrowBack sx={{ fontSize: 16 }} />

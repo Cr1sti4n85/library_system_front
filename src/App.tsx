@@ -12,6 +12,7 @@ import Profile from "./pages/profile/Profile";
 import Auth from "./pages/auth/Auth";
 import ForgotPassword from "./pages/forgot-password/ForgotPassword";
 import Activation from "./pages/auth/Activation";
+import ResetPassword from "./pages/forgot-password/ResetPassword";
 
 function App() {
   return (
@@ -31,6 +32,7 @@ function App() {
         <Route path="/auth" element={<Auth />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/activate-user/:token" element={<Activation />} />
+        <Route path="/reset-token/:resetToken" element={<ResetPassword />} />
       </Routes>
     </>
   );

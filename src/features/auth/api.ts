@@ -6,6 +6,11 @@ import type {
 } from "../../types/registerDtos";
 import type { UserProfileDTO } from "../../types/userProfile";
 
+type ApiResponse = {
+  message: string;
+  status: boolean;
+};
+
 export const signup = async (
   request: RegisterRequest,
 ): Promise<RegisterResponse> => {
@@ -21,14 +26,29 @@ export const login = async (request: LoginRequest): Promise<UserProfileDTO> => {
   return response.data;
 };
 
-export const activateAccount = async (token: string): Promise<void> => {
+export const activateAccount = async (token: string): Promise<ApiResponse> => {
   const response = await API.put(`/api/auth/account/${token}`);
   return response.data;
 };
 
 export const resendActivation = async (request: {
   email: string;
-}): Promise<void> => {
+}): Promise<ApiResponse> => {
   const response = await API.post("/api/auth/account", request);
+  return response.data;
+};
+
+export const forgotPassword = async (request: {
+  email: string;
+}): Promise<ApiResponse> => {
+  const response = await API.post("/api/auth/forgot-password", request);
+  return response.data;
+};
+
+export const resetPassword = async (request: {
+  resetToken: string;
+  password: string;
+}): Promise<ApiResponse> => {
+  const response = await API.post("/api/auth/reset-password", request);
   return response.data;
 };
