@@ -37,6 +37,7 @@ API.interceptors.response.use(
         }
       } catch {
         queryClient.clear();
+        localStorage.removeItem("userData");
         window.location.href = "/auth";
       }
     }

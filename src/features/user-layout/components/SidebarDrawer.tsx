@@ -14,8 +14,10 @@ import { navigationItems, secondaryItems } from "./NavigationItems";
 import { useNavigate } from "react-router";
 import LogoutButton from "./LogoutButton";
 import { useIsActive } from "../../../hooks/useIsActive";
+import { useLogout } from "../hooks/useLogout";
 
 const SidebarDrawer = () => {
+  const { signOut } = useLogout();
   const navigate = useNavigate();
   const isActive = useIsActive();
 
@@ -24,7 +26,7 @@ const SidebarDrawer = () => {
   };
 
   const handleLogout = () => {
-    //TODO IMPLEMENT LOGOUT PROCESS
+    signOut();
   };
   return (
     <Box
