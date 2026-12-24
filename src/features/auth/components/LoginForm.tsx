@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { Alert, Button, Divider, TextField } from "@mui/material";
 import { Email, MailOutlined } from "@mui/icons-material";
 import { startIcon } from "./StartIcon";
@@ -10,6 +10,8 @@ import { useLogin } from "../hooks/useLogin";
 import { toast } from "react-toastify";
 import { LoginError } from "../LoginError";
 import { useSendActivation } from "../hooks/useSendActivation";
+import { UserContext } from "../../../context/userContext";
+import type { UserProfileDTO } from "../../../types/userProfile";
 
 type Props = {
   needsActivation: boolean;
@@ -27,17 +29,19 @@ const LoginForm = ({
   const navigate = useNavigate();
   const [loginEmail, setLoginEmail] = useState<string>("");
   const [loginPassword, setLoginPassword] = useState<string>("");
-  const canLogin = loginEmail.trim() !== "" && loginPassword !== "";
-
+  const ctx = useContext(UserContext);
   const { signIn, isPending: isLoginIn } = useLogin();
   const { resend, isPending: isResending } = useSendActivation();
 
+  const canLogin = loginEmail.trim() !== "" && loginPassword !== "";
   const handleLogin = (e: React.SyntheticEvent) => {
     e.preventDefault();
     signIn(
       { email: loginEmail, password: loginPassword },
       {
-        onSuccess: handleLoginSuccess,
+        onSuccess: (data) => {
+          handleLoginSuccess(data);
+        },
         onError: (error) => {
           if (error instanceof LoginError && error.type === "BAD_CREDENTIALS") {
             toast.error("Credenciales inválidas");
@@ -50,13 +54,25 @@ const LoginForm = ({
     );
   };
 
-  const handleLoginSuccess = () => {
+  const handleLoginSuccess = (data: UserProfileDTO) => {
+    ctx?.saveUserData({
+      email: data.email,
+      fullName: data.fullName,
+      phone: data.phone,
+      lastLogin: data.lastLogin,
+    });
     navigate("/");
   };
   const handleResendActivation = () => {
     resend({ email: loginEmail });
     setActivationResent(true);
   };
+
+  useEffect(() => {
+    if (ctx?.userData) {
+      navigate("/");
+    }
+  }, [ctx, navigate]);
   return (
     <form onSubmit={handleLogin} className="space-y-4">
       {needsActivation && (
