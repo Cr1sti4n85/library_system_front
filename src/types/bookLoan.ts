@@ -1,4 +1,4 @@
-export type BookLoan = {
+export type BookLoanDto = {
   id?: number;
   userId?: number;
   userName?: string;
@@ -33,3 +33,8 @@ export type BookLoanStatus =
   | "OVERDUE"
   | "LOST"
   | "DAMAGED";
+
+export type BookLoanCountByStatus = {
+  status: BookLoanStatus;
+  total: number;
+};

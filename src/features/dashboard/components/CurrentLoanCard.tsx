@@ -1,9 +1,9 @@
 import { AccessTime } from "@mui/icons-material";
-import type { BookLoan } from "../../../types/bookLoan";
+import type { BookLoanDto } from "../../../types/bookLoan";
 import GetStatusChip from "./GetStatusChip";
 import { Button, Chip } from "@mui/material";
 
-const CurrentLoanCard = ({ loan }: { loan: BookLoan }) => {
+const CurrentLoanCard = ({ loan }: { loan: BookLoanDto }) => {
   return (
     <div className="flex items-center justify-between p-6 border border-gray-200 rounded-2xl">
       <div className="flex items-center space-x-4 flex-1">

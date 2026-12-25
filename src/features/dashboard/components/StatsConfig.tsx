@@ -4,25 +4,34 @@ import {
   LibraryBooks,
   TrendingUp,
 } from "@mui/icons-material";
-import type { BookLoan } from "../../../types/bookLoan";
+import type {
+  BookLoanCountByStatus,
+  BookLoanDto,
+} from "../../../types/bookLoan";
 import type { ReservationDTO } from "../../../types/reservation";
+import type { PageResponse } from "../../../types/pageResponse";
 
-type StateConfigProps = {
-  myLoans: BookLoan[];
-  reservations: ReservationDTO[];
-  stats: number[];
+type StatsConfigProps = {
+  myLoans: BookLoanCountByStatus[] | undefined;
+  reservations: PageResponse<ReservationDTO> | undefined;
+  latestMonthLoans: BookLoanDto[] | undefined;
 };
 
 export const StatsConfig = ({
   myLoans,
   reservations,
-  stats,
-}: StateConfigProps) => [
+  latestMonthLoans,
+}: StatsConfigProps) => [
   {
     id: "loans",
     title: "Mis préstamos",
-    value: myLoans.length,
-    subtitle: "Cantidad de libros que tienes prestados actualmente",
+    value:
+      myLoans
+        ?.filter(
+          (loan) => loan.status === "OVERDUE" || loan.status === "CHECKED_OUT",
+        )
+        .reduce((acc, loan) => acc + loan.total, 0) || 0,
+    subtitle: "Cantidad de préstamos actuales",
     bgColor: "bg-indigo-100",
     textColor: "text-indigo-600",
     icon: <LibraryBooks sx={{ fontSize: 32, color: "#4F46E5" }} />,
@@ -31,7 +40,14 @@ export const StatsConfig = ({
   {
     id: "reservations",
     title: "Mis reservaciones",
-    value: reservations?.length || 0,
+    value:
+      reservations?.content.filter((item) => {
+        return (
+          item.status === "PENDING" ||
+          item.status === "AVAILABLE" ||
+          item.status === "FULFILLED"
+        );
+      }).length || 0,
     subtitle: "Libros reservados",
     bgColor: "bg-purple-100",
     textColor: "text-purple-600",
@@ -41,8 +57,13 @@ export const StatsConfig = ({
   {
     id: "read",
     title: "Libros leídos",
-    value: myLoans?.length || 0,
-    subtitle: "Este año",
+    value:
+      myLoans
+        ?.filter(
+          (loan) => loan.status === "RETURNED" || loan.status === "DAMAGED",
+        )
+        .reduce((acc, loan) => acc + loan.total, 0) || 0,
+    subtitle: "Total de libros leídos hasta ahora",
     bgColor: "bg-green-100",
     textColor: "text-green-600",
     icon: <History sx={{ fontSize: 32, color: "#10B981" }} />,
@@ -50,9 +71,9 @@ export const StatsConfig = ({
 
   {
     id: "streak",
-    title: "Racha de lectura",
-    value: stats?.length || 0,
-    subtitle: "Sigue así para mantener tu racha",
+    title: "Préstamos del mes",
+    value: latestMonthLoans?.length || 0,
+    subtitle: "Préstamos retornados del mes actual",
     bgColor: "bg-orange-100",
     textColor: "text-orange-600",
     icon: <TrendingUp sx={{ fontSize: 32, color: "#F59E0B" }} />,

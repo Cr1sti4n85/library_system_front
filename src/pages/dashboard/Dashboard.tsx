@@ -7,13 +7,19 @@ import CurrentLoans from "../../features/dashboard/components/CurrentLoans";
 import Reservations from "../../features/dashboard/components/Reservations";
 import ReadingHistory from "../../features/dashboard/components/ReadingHistory";
 import Recommendations from "../../features/dashboard/components/Recommendations";
+import useGetMyLoans from "../../features/dashboard/hooks/useGetMyLoans";
+import useGetMyReservations from "../../features/dashboard/hooks/useGetMyReservations";
+import useGetLatestMonthLoans from "../../features/dashboard/hooks/useGetLatestMonthLoans";
 
 export const Dashboard = () => {
+  const { loansData } = useGetMyLoans();
+  const { reservationsData } = useGetMyReservations();
+  const { latestMonthData } = useGetLatestMonthLoans();
   const [activeTab, setActiveTab] = useState<number>(0);
   const statsData = StatsConfig({
-    myLoans: [],
-    reservations: [],
-    stats: [],
+    myLoans: loansData,
+    reservations: reservationsData,
+    latestMonthLoans: latestMonthData,
   });
 
   const handleTabChange = (
@@ -46,7 +52,7 @@ export const Dashboard = () => {
               key={item.id}
               bgColor={item.bgColor}
               icon={item.icon}
-              value={item.value.toString()}
+              value={item.value?.toString()}
               title={item.title}
               subtitle={item.subtitle}
               textColor={item.textColor}
@@ -107,7 +113,9 @@ export const Dashboard = () => {
             </Tabs>
           </Box>
           {activeTab === 0 && <CurrentLoans />}
-          {activeTab === 1 && <Reservations />}
+          {activeTab === 1 && (
+            <Reservations reservations={reservationsData?.content} />
+          )}
           {activeTab === 2 && <ReadingHistory />}
           {activeTab === 3 && <Recommendations />}
         </section>
