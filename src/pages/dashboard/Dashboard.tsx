@@ -23,7 +23,7 @@ export const Dashboard = () => {
   });
 
   const handleTabChange = (
-    event: React.SyntheticEvent<Element, Event>,
+    _: React.SyntheticEvent<Element, Event>,
     newTab: number,
   ) => {
     setActiveTab(newTab);
