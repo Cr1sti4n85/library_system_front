@@ -10,11 +10,13 @@ import Recommendations from "../../features/dashboard/components/Recommendations
 import useGetMyLoans from "../../features/dashboard/hooks/useGetMyLoans";
 import useGetMyReservations from "../../features/dashboard/hooks/useGetMyReservations";
 import useGetLatestMonthLoans from "../../features/dashboard/hooks/useGetLatestMonthLoans";
+import useGetCurrentLoans from "../../features/dashboard/hooks/useGetCurrentLoans";
 
 export const Dashboard = () => {
   const { loansData } = useGetMyLoans();
   const { reservationsData } = useGetMyReservations();
   const { latestMonthData } = useGetLatestMonthLoans();
+  const { currentLoanData } = useGetCurrentLoans();
   const [activeTab, setActiveTab] = useState<number>(0);
   const statsData = StatsConfig({
     myLoans: loansData,
@@ -112,11 +114,13 @@ export const Dashboard = () => {
               <Tab label="Recomendaciones" />
             </Tabs>
           </Box>
-          {activeTab === 0 && <CurrentLoans />}
+          {activeTab === 0 && <CurrentLoans loans={currentLoanData?.content} />}
           {activeTab === 1 && (
             <Reservations reservations={reservationsData?.content} />
           )}
-          {activeTab === 2 && <ReadingHistory />}
+          {activeTab === 2 && (
+            <ReadingHistory loans={currentLoanData?.content} />
+          )}
           {activeTab === 3 && <Recommendations />}
         </section>
       </div>

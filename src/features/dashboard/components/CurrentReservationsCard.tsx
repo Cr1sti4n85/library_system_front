@@ -20,7 +20,7 @@ const CurrentReservationsCard = ({ reservation }: Props) => {
           </h4>
           <p className="text-gray-600">escrito por {reservation.bookAuthor}</p>
 
-          <div className="flex items-center space-x-4 text-sm">
+          <div className="flex items-center space-x-4 text-sm mt-1">
             <div className="flex items-center space-x-4 text-sm">
               <AccessTime sx={{ fontSize: 16 }} />
               <span>
