@@ -7,6 +7,8 @@ const GetStatusChip = ({ status }: { status: string }) => {
     LOST: { label: "Extraviado", color: "warning" },
     DAMAGED: { label: "Dañado", color: "warning" },
     RETURNED: { label: "Devuelto", color: "success" },
+
+    PENDING: { label: "Pendiente", color: "warning" },
   } as const;
 
   const config = configs[status as keyof typeof configs] || {
