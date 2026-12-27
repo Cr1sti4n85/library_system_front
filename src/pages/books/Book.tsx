@@ -18,7 +18,7 @@ const Book = () => {
   const [availability, setAvailability] = useState<string>("ALL");
   const [searchTerm, setSearchTerm] = useState<string>("");
   const [sortBy, setSortBy] = useState<string>("createdAt");
-  const [sortDirection, setSortDirection] = useState<string>("DESC");
+  const [sortDirection, setSortDirection] = useState<string>("ASC");
 
   const handleGenreChange = (
     event: React.ChangeEvent<HTMLInputElement> | null,
@@ -26,6 +26,8 @@ const Book = () => {
     if (event) {
       const genreId = Number(event.target.value);
       setSelectedGenreId(genreId);
+    } else {
+      setSelectedGenreId(null);
     }
   };
 
