@@ -1,12 +1,13 @@
-import React, { useState, type ChangeEvent } from "react";
+import React, { useState } from "react";
 import InputLabel from "@mui/material/InputLabel";
 import MenuItem from "@mui/material/MenuItem";
 import FormControl from "@mui/material/FormControl";
 import type { SelectChangeEvent } from "@mui/material/Select";
 import Select from "@mui/material/Select";
-import GenreFilter from "../../features/book/components/GenreFilter";
 import { InputAdornment, Pagination, TextField } from "@mui/material";
 import { Search, Sort } from "@mui/icons-material";
+import { useDebouncedCallback } from "use-debounce";
+import GenreFilter from "../../features/book/components/GenreFilter";
 import BookCard from "../../features/book/components/BookCard";
 import useGetBooks from "../../features/book/hooks/useGetBooks";
 import useGenres from "../../features/book/hooks/useGenres";
@@ -15,11 +16,15 @@ const Book = () => {
   const { genresData } = useGenres();
   const [page, setPage] = useState<number>(0);
   const [selectedGenreId, setSelectedGenreId] = useState<number | null>(null);
+  const [sort, setSort] = useState<string>("");
   const [available, setAvailable] = useState<boolean | null>(null);
   const [availability, setAvailability] = useState<string>("ALL");
   const [searchTerm, setSearchTerm] = useState<string>("");
-  const [sortBy, setSortBy] = useState<string>("createdAt");
-  const [sortDirection, setSortDirection] = useState<string>("ASC");
+
+  const debounced = useDebouncedCallback((value: string) => {
+    setSearchTerm(value);
+  }, 1000);
+
   const { booksData } = useGetBooks({
     searchTerm: searchTerm || null,
     genreId: selectedGenreId,
@@ -57,18 +62,28 @@ const Book = () => {
 
   const handleSortChange = (event: SelectChangeEvent) => {
     const [field, direction] = (event.target.value as string).split("-");
-    setSortBy(field);
-    setSortDirection(direction.toUpperCase());
-  };
-
-  const getCurrentSortValue = (): string => {
-    return `${sortBy}-${sortDirection.toLowerCase()}`;
-  };
-
-  const handleSearchTerm = (
-    event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
-  ) => {
-    setSearchTerm(event.target.value);
+    setSort(event.target.value);
+    switch (field) {
+      case "title":
+        {
+          if (direction === "asc")
+            return items.sort((a, b) => a.title.localeCompare(b.title));
+          if (direction === "desc")
+            return items.sort((a, b) => b.title.localeCompare(a.title));
+        }
+        break;
+      case "author":
+        {
+          if (direction === "asc")
+            return items.sort((a, b) => a.author.localeCompare(b.author));
+          if (direction === "desc")
+            return items.sort((a, b) => b.author.localeCompare(a.author));
+        }
+        break;
+      case "createdAt":
+        items.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+        break;
+    }
   };
 
   return (
@@ -128,8 +143,7 @@ const Book = () => {
                 <TextField
                   fullWidth
                   placeholder="Busca por título, autor o categoría..."
-                  value={searchTerm}
-                  onChange={(e) => handleSearchTerm(e)}
+                  onChange={(e) => debounced(e.target.value)}
                   slotProps={{
                     input: {
                       startAdornment: (
@@ -156,7 +170,7 @@ const Book = () => {
                 <FormControl fullWidth>
                   <InputLabel>Ordenar por</InputLabel>
                   <Select
-                    value={getCurrentSortValue()}
+                    value={sort}
                     onChange={(e) => handleSortChange(e)}
                     label="Ordenar por"
                     startAdornment={

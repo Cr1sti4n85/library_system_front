@@ -16,6 +16,6 @@ export type BookDTO = {
   price?: number;
   coverImageUrl?: string;
   active?: boolean;
-  createdAt?: string;
-  updatedAt?: string;
+  createdAt: string;
+  updatedAt: string;
 };
