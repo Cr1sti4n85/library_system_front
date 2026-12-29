@@ -37,7 +37,6 @@ const Book = () => {
   ) => {
     if (event) {
       const genreId = Number(event.target.value);
-      console.log(genreId);
       setSelectedGenreId(genreId);
     } else {
       setSelectedGenreId(null);

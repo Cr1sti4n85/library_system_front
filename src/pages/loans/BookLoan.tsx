@@ -1,11 +1,22 @@
 import { Box, Card, Tab, Tabs } from "@mui/material";
 import { loanTabs } from "../../utils/constants";
 import { useState } from "react";
-import { dummyBookLoans } from "../../data/mockData";
 import LoanCard from "../../features/loan/components/LoanCard";
+import useGetBookLoans from "../../features/loan/hooks/useBookLoans";
+import type { BookLoanStatus } from "../../types/bookLoan";
 
 const BookLoan = () => {
   const [activeTab, setActiveTab] = useState(0);
+  const [status, setStatus] = useState<BookLoanStatus | null>(null);
+  const { loansData } = useGetBookLoans({ status: status || null });
+  const items = loansData?.content || [];
+
+  const handleTabChange = (_: React.SyntheticEvent, newValue: number) => {
+    setActiveTab(newValue);
+    const newStatus = loanTabs[newValue].value as BookLoanStatus | null;
+    setStatus(newStatus);
+  };
+
   return (
     <div>
       <div className="min-h-screen bg-linear-to-br from-indigo-50 via-white to-purple-500 py-8">
@@ -36,7 +47,7 @@ const BookLoan = () => {
             >
               <Tabs
                 value={activeTab}
-                onChange={(_, newValue) => setActiveTab(newValue)}
+                onChange={(_, newValue) => handleTabChange(_, newValue)}
                 aria-label="loan tabs"
               >
                 {loanTabs.map((tab) => (
@@ -47,7 +58,7 @@ const BookLoan = () => {
           </Card>
           {/* loan list */}
           <div className="space-y-4">
-            {dummyBookLoans.map((loan) => (
+            {items.map((loan) => (
               <LoanCard key={loan.id} loan={loan} />
             ))}
           </div>

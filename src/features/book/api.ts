@@ -10,7 +10,6 @@ export const getBooks = async (
 ): Promise<PageResponse<BookDTO>> => {
   const endpoint = `/api/books?${searchTerm ? `searchTerm=${searchTerm}&&` : ``}${genreId ? `genreId=${genreId}&&` : ""}${available !== null ? `available=${available}` : ``}`;
 
-  console.log(endpoint);
   const response = await API.get(endpoint);
 
   return response.data;
