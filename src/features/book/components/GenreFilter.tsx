@@ -2,17 +2,18 @@ import Radio from "@mui/material/Radio";
 import RadioGroup from "@mui/material/RadioGroup";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import FormControl from "@mui/material/FormControl";
-import type { Genre } from "../../../types/genre";
-import { RadioButtonChecked } from "@mui/icons-material";
-import type { ChangeEvent } from "react";
+import type { GenreDto } from "../../../types/genre";
+import { RadioButtonChecked, RadioButtonUnchecked } from "@mui/icons-material";
+import { useState, type ChangeEvent } from "react";
 
 type Props = {
-  genres: Genre[];
+  genres: GenreDto[] | undefined;
   selectedGenreId: number | null;
   onGenreSelect: (event: ChangeEvent<HTMLInputElement> | null) => void;
 };
 
 const GenreFilter = ({ genres, selectedGenreId, onGenreSelect }: Props) => {
+  const [checked, setChecked] = useState<boolean>(false);
   return (
     <div className="bg-white rounded-xl shadow-md p-4 border border-gray-100">
       <div className="flex items-center justify-between mb-4 pb-3 border-b border-gray-200">
@@ -20,7 +21,7 @@ const GenreFilter = ({ genres, selectedGenreId, onGenreSelect }: Props) => {
         {selectedGenreId && (
           <button
             onClick={() => onGenreSelect(null)}
-            className="text-sm text-indigo-600 hover:text-indigo-700 font-medium transition-colors"
+            className="text-sm text-indigo-600 hover:text-indigo-700 font-medium transition-colors cursor-pointer"
           >
             Borrar
           </button>
@@ -39,7 +40,7 @@ const GenreFilter = ({ genres, selectedGenreId, onGenreSelect }: Props) => {
         {!selectedGenreId ? (
           <RadioButtonChecked sx={{ fontSize: 16, color: "#4f46e5" }} />
         ) : (
-          <RadioButtonChecked sx={{ fontSize: 16 }} />
+          <RadioButtonUnchecked sx={{ fontSize: 16 }} />
         )}
         <span className="text-sm">Todos los géneros</span>
       </div>
@@ -47,12 +48,17 @@ const GenreFilter = ({ genres, selectedGenreId, onGenreSelect }: Props) => {
         <FormControl component="fieldset">
           <RadioGroup
             aria-labelledby={`genre-label`}
-            defaultValue="female"
+            id="rg-1"
             name="radio-buttons-group"
-            onChange={(e) => onGenreSelect(e)}
+            onChange={(e) => {
+              onGenreSelect(e);
+              setChecked(true);
+            }}
           >
-            {genres.map((genre) => (
+            {genres?.map((genre) => (
               <FormControlLabel
+                checked={checked && selectedGenreId === genre.id}
+                id={`fc-${genre.id}`}
                 key={genre.id}
                 value={genre.id}
                 control={<Radio />}

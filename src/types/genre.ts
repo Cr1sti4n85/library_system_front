@@ -1,4 +1,4 @@
-export type Genre = {
+export type GenreDto = {
   id?: number;
   code: string;
   name: string;
@@ -7,7 +7,7 @@ export type Genre = {
   active?: boolean;
   parentGenreId?: number;
   parentGenreName?: string;
-  subGenres?: Genre[];
+  subGenres?: GenreDto[];
   bookCount?: number;
   createdAt?: string;
   updatedAt?: string;

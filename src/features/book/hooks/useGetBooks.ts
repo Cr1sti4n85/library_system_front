@@ -1,18 +1,21 @@
-import {
-  keepPreviousData,
-  useQuery,
-  type QueryOptions,
-} from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import type { BookDTO } from "../../../types/book";
 import { getBooks } from "../api";
 import type { PageResponse } from "../../../types/pageResponse";
 
-const useGetBooks = (opts: QueryOptions<PageResponse<BookDTO>> = {}) => {
+const useGetBooks = ({
+  searchTerm,
+  genreId,
+  available,
+}: {
+  searchTerm: string | null;
+  genreId: number | null;
+  available: boolean | null;
+}) => {
   const { data: booksData, ...rest } = useQuery<PageResponse<BookDTO>>({
-    queryKey: ["books"],
-    queryFn: async () => await getBooks(),
+    queryKey: ["books", searchTerm, genreId, available],
+    queryFn: async () => await getBooks(searchTerm, genreId, available),
     placeholderData: keepPreviousData,
-    ...opts,
   });
 
   return { booksData, ...rest };
