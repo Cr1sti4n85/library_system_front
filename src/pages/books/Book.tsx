@@ -5,26 +5,34 @@ import FormControl from "@mui/material/FormControl";
 import type { SelectChangeEvent } from "@mui/material/Select";
 import Select from "@mui/material/Select";
 import GenreFilter from "../../features/book/components/GenreFilter";
-import { genres } from "../../data/mockData";
 import { InputAdornment, Pagination, TextField } from "@mui/material";
 import { Search, Sort } from "@mui/icons-material";
 import BookCard from "../../features/book/components/BookCard";
 import useGetBooks from "../../features/book/hooks/useGetBooks";
+import useGenres from "../../features/book/hooks/useGenres";
 
 const Book = () => {
-  const { booksData } = useGetBooks();
+  const { genresData } = useGenres();
   const [page, setPage] = useState<number>(0);
   const [selectedGenreId, setSelectedGenreId] = useState<number | null>(null);
+  const [available, setAvailable] = useState<boolean | null>(null);
   const [availability, setAvailability] = useState<string>("ALL");
   const [searchTerm, setSearchTerm] = useState<string>("");
   const [sortBy, setSortBy] = useState<string>("createdAt");
   const [sortDirection, setSortDirection] = useState<string>("ASC");
+  const { booksData } = useGetBooks({
+    searchTerm: searchTerm || null,
+    genreId: selectedGenreId,
+    available: available,
+  });
+  const items = booksData?.content ?? [];
 
   const handleGenreChange = (
     event: React.ChangeEvent<HTMLInputElement> | null,
   ) => {
     if (event) {
       const genreId = Number(event.target.value);
+      console.log(genreId);
       setSelectedGenreId(genreId);
     } else {
       setSelectedGenreId(null);
@@ -38,6 +46,13 @@ const Book = () => {
 
   const handleAvailabilityChange = (event: SelectChangeEvent) => {
     setAvailability(event.target.value as string);
+    if (event.target.value === "ALL") {
+      setAvailable(null);
+    } else if (event.target.value === "AVAILABLE") {
+      setAvailable(true);
+    } else if (event.target.value === "CHECKED_OUT") {
+      setAvailable(false);
+    }
   };
 
   const handleSortChange = (event: SelectChangeEvent) => {
@@ -55,8 +70,6 @@ const Book = () => {
   ) => {
     setSearchTerm(event.target.value);
   };
-
-  const items = booksData?.content ?? [];
 
   return (
     <div className="min-h-screen bg-linear-to-br from-indigo-50 via-white to-purple-50">
@@ -81,7 +94,7 @@ const Book = () => {
           <aside className="lg:w-72 space-y-6">
             <div className="space-y-6">
               <GenreFilter
-                genres={genres}
+                genres={genresData}
                 onGenreSelect={handleGenreChange}
                 selectedGenreId={selectedGenreId}
               />
@@ -100,8 +113,8 @@ const Book = () => {
                     onChange={(e) => handleAvailabilityChange(e)}
                   >
                     <MenuItem value={"ALL"}>Todos</MenuItem>
-                    <MenuItem value={"AVAILABLE"}>Disponible</MenuItem>
-                    <MenuItem value={"CHECKED_OUT"}>Prestado</MenuItem>
+                    <MenuItem value={"AVAILABLE"}>Disponibles</MenuItem>
+                    <MenuItem value={"CHECKED_OUT"}>Prestados</MenuItem>
                   </Select>
                 </FormControl>
               </div>

@@ -2,12 +2,12 @@ import Radio from "@mui/material/Radio";
 import RadioGroup from "@mui/material/RadioGroup";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import FormControl from "@mui/material/FormControl";
-import type { Genre } from "../../../types/genre";
+import type { GenreDto } from "../../../types/genre";
 import { RadioButtonChecked, RadioButtonUnchecked } from "@mui/icons-material";
 import { useState, type ChangeEvent } from "react";
 
 type Props = {
-  genres: Genre[];
+  genres: GenreDto[] | undefined;
   selectedGenreId: number | null;
   onGenreSelect: (event: ChangeEvent<HTMLInputElement> | null) => void;
 };
@@ -35,9 +35,7 @@ const GenreFilter = ({ genres, selectedGenreId, onGenreSelect }: Props) => {
                 ? "bg-indigo-50 text-indigo-700 ont-semibold"
                 : "hover:bg-gray-50 text-gray-700"
             }`}
-        onClick={() => {
-          onGenreSelect(null);
-        }}
+        onClick={() => onGenreSelect(null)}
       >
         {!selectedGenreId ? (
           <RadioButtonChecked sx={{ fontSize: 16, color: "#4f46e5" }} />
@@ -57,7 +55,7 @@ const GenreFilter = ({ genres, selectedGenreId, onGenreSelect }: Props) => {
               setChecked(true);
             }}
           >
-            {genres.map((genre) => (
+            {genres?.map((genre) => (
               <FormControlLabel
                 checked={checked && selectedGenreId === genre.id}
                 id={`fc-${genre.id}`}
