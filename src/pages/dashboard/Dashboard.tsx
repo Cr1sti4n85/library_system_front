@@ -14,13 +14,13 @@ import useGetCurrentLoans from "../../features/dashboard/hooks/useGetCurrentLoan
 
 export const Dashboard = () => {
   const { loansData } = useGetMyLoans();
-  const { reservationsData } = useGetMyReservations();
+  const { allReservationsData } = useGetMyReservations();
   const { latestMonthData } = useGetLatestMonthLoans();
   const { currentLoanData } = useGetCurrentLoans();
   const [activeTab, setActiveTab] = useState<number>(0);
   const statsData = StatsConfig({
     myLoans: loansData,
-    reservations: reservationsData,
+    reservations: allReservationsData,
     latestMonthLoans: latestMonthData,
   });
 
@@ -116,7 +116,7 @@ export const Dashboard = () => {
           </Box>
           {activeTab === 0 && <CurrentLoans loans={currentLoanData?.content} />}
           {activeTab === 1 && (
-            <Reservations reservations={reservationsData?.content} />
+            <Reservations reservations={allReservationsData?.content} />
           )}
           {activeTab === 2 && (
             <ReadingHistory loans={currentLoanData?.content} />
