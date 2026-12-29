@@ -6,7 +6,7 @@ import {
   Divider,
   Typography,
 } from "@mui/material";
-import type { BookLoan } from "../../../types/bookLoan";
+import type { BookLoanDto } from "../../../types/bookLoan";
 import {
   AssignmentReturn,
   CalendarToday,
@@ -17,7 +17,7 @@ import {
 import { formatDate } from "../../../utils/formatDate";
 import { useNavigate } from "react-router";
 
-const LoanCard = ({ loan }: { loan: BookLoan }) => {
+const LoanCard = ({ loan }: { loan: BookLoanDto }) => {
   const navigate = useNavigate();
   return (
     <Card component={"article"}>
