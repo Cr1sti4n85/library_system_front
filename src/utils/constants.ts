@@ -1,3 +1,5 @@
+import type { ReservationStatus } from "../types/reservation";
+
 export const drawerWidth = 240;
 
 export const loanTabs = [
@@ -10,3 +12,11 @@ export const loanTabs = [
 ];
 
 export const REDIRECT_SECONDS = 5;
+
+export const statusLabels: Record<ReservationStatus, string> = {
+  PENDING: "Pendiente",
+  AVAILABLE: "Disponible",
+  FULFILLED: "Confirmada",
+  CANCELED: "Cancelada",
+  EXPIRED: "Expirada",
+};

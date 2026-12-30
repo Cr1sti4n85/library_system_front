@@ -1,21 +1,41 @@
 import { AccessAlarm, Book, CalendarMonth } from "@mui/icons-material";
 import { useState } from "react";
 import ReservationCard from "../../features/reservation/components/ReservationCard";
-import type { ReservationStatus } from "../../types/reservation";
+import type {
+  ReservationDTO,
+  ReservationStatus,
+} from "../../types/reservation";
 import { reservationTabs } from "./reservationsTabs";
 import useReservations from "../../features/reservation/hooks/useReservations";
 import useGetMyReservations from "../../features/dashboard/hooks/useGetMyReservations";
+import ReservationModal from "../../features/reservation/components/ReservationModal";
+import { useChangeReservationStatus } from "../../features/reservation/hooks/useChangeReservationStatus";
 
 const Reservation = () => {
   const [activeTab, setActiveTab] = useState(0);
   const [status, setStatus] = useState<ReservationStatus | null>(null);
+  const [selected, setSelected] = useState<ReservationDTO | null>(null);
+  const [modalOpen, setModalOpen] = useState(false);
   const { reservationsData } = useReservations({ status });
   const { allReservationsData } = useGetMyReservations();
   const items = reservationsData?.content || [];
+  const { changeStatus } = useChangeReservationStatus();
 
   const handleTabChange = (status: ReservationStatus | null, index: number) => {
     setActiveTab(index);
     setStatus(status);
+  };
+
+  const handleCardClick = (reservation: ReservationDTO) => {
+    setSelected(reservation);
+    setModalOpen(true);
+  };
+
+  const handleCancel = (id: number) => {
+    changeStatus({ id, status: "CANCELED" });
+  };
+  const handleConfirm = (id: number) => {
+    changeStatus({ id, status: "FULFILLED" });
   };
   return (
     <div className="min-h-screen py-8">
@@ -117,13 +137,24 @@ const Reservation = () => {
         {items.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {items.map((reservation) => (
-              <ReservationCard key={reservation.id} reservation={reservation} />
+              <ReservationCard
+                key={reservation.id}
+                reservation={reservation}
+                onClick={() => handleCardClick(reservation)}
+              />
             ))}
           </div>
         ) : (
           <p>No hay resultados</p>
         )}
       </div>
+      <ReservationModal
+        open={modalOpen}
+        reservation={selected}
+        onClose={() => setModalOpen(false)}
+        onCancel={handleCancel}
+        onConfirm={handleConfirm}
+      />
     </div>
   );
 };

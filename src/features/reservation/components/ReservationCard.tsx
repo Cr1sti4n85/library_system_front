@@ -14,8 +14,14 @@ import type {
 import { getStatusColor } from "../../../utils/getStatusColor";
 import { Divider } from "@mui/material";
 import { formatDate } from "../../../utils/formatDate";
+import { statusLabels } from "../../../utils/constants";
 
-const ReservationCard = ({ reservation }: { reservation: ReservationDTO }) => {
+type Props = {
+  reservation: ReservationDTO;
+  onClick: () => void;
+};
+
+const ReservationCard = ({ reservation, onClick }: Props) => {
   const statusColor = getStatusColor(reservation.status);
 
   const getStatusIcon = (status: ReservationStatus) => {
@@ -31,7 +37,18 @@ const ReservationCard = ({ reservation }: { reservation: ReservationDTO }) => {
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 overflow-hidden border border-gray-100">
+    <div
+      role="button"
+      tabIndex={0}
+      onClick={onClick}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onClick();
+        }
+      }}
+      className="cursor-pointer bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 overflow-hidden border border-gray-100"
+    >
       {/* status banner */}
       <div
         className={`bg-linear-to-r ${statusColor.gradient} p-4 px-4 py-3 flex items-center justify-between`}
@@ -41,11 +58,7 @@ const ReservationCard = ({ reservation }: { reservation: ReservationDTO }) => {
           <span
             className={`${statusColor.text} font-bold text-sm uppercase tracking-wider`}
           >
-            {reservation.status === "PENDING"
-              ? "Pendiente"
-              : reservation.status === "AVAILABLE"
-                ? "Disponible"
-                : "Confirmada"}
+            {statusLabels[reservation.status]}
           </span>
         </div>
       </div>
@@ -95,7 +108,7 @@ const ReservationCard = ({ reservation }: { reservation: ReservationDTO }) => {
               <Notifications className="w-4 h-4 text-red-500 mt-0.5" />
               <div>
                 <p className="text-xs font-semibold text-red-600 uppercase">
-                  Expira
+                  Expiró
                 </p>
                 <p className="text-sm font-semibold text-red-700">
                   {reservation.availableUntil &&

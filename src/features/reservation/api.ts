@@ -10,3 +10,13 @@ export const getMyReservations = async (status: ReservationStatus | null) => {
   const response = await API.get<PageResponse<ReservationDTO>>(endpoint);
   return response.data;
 };
+
+export const changeReservationStatus = async (
+  id: number,
+  status: ReservationStatus,
+) => {
+  const response = await API.put<ReservationDTO>(
+    `/api/reservations/${id}?status=${status}`,
+  );
+  return response.data;
+};
