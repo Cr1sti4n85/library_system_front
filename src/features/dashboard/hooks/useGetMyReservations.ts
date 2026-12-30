@@ -4,14 +4,14 @@ import type { PageResponse } from "../../../types/pageResponse";
 import type { ReservationDTO } from "../../../types/reservation";
 
 const useGetMyReservations = () => {
-  const { data: reservationsData, ...rest } = useQuery<
+  const { data: allReservationsData, ...rest } = useQuery<
     PageResponse<ReservationDTO>
   >({
     queryKey: ["my-reservations"],
     queryFn: getMyReservations,
   });
 
-  return { reservationsData, ...rest };
+  return { allReservationsData, ...rest };
 };
 
 export default useGetMyReservations;

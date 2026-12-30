@@ -1,34 +1,41 @@
-import {
-  AccessAlarm,
-  Book,
-  CalendarMonth,
-  Cancel,
-  CheckCircle,
-  HourglassBottom,
-} from "@mui/icons-material";
-import { reservations } from "../../data/mockData";
+import { AccessAlarm, Book, CalendarMonth } from "@mui/icons-material";
 import { useState } from "react";
 import ReservationCard from "../../features/reservation/components/ReservationCard";
-import type { ReservationDTO } from "../../types/reservation";
-import { mapReservations } from "../../utils/reservationMapping";
-
-const reservationTabs = [
-  { label: "Todas", icon: <Book className="w-5 h-5" /> },
-  { label: "Pendientes", icon: <HourglassBottom className="w-5 h-5" /> },
-  { label: "Disponibles", icon: <AccessAlarm className="w-5 h-5" /> },
-  { label: "Confirmadas", icon: <CheckCircle className="w-5 h-5" /> },
-  { label: "Expiradas", icon: <Cancel className="w-5 h-5" /> },
-];
+import type {
+  ReservationDTO,
+  ReservationStatus,
+} from "../../types/reservation";
+import { reservationTabs } from "./reservationsTabs";
+import useReservations from "../../features/reservation/hooks/useReservations";
+import useGetMyReservations from "../../features/dashboard/hooks/useGetMyReservations";
+import ReservationModal from "../../features/reservation/components/ReservationModal";
+import { useChangeReservationStatus } from "../../features/reservation/hooks/useChangeReservationStatus";
 
 const Reservation = () => {
   const [activeTab, setActiveTab] = useState(0);
-  const [selectedReservations, setSelectedReservations] = useState<
-    ReservationDTO[]
-  >(reservations || []);
+  const [status, setStatus] = useState<ReservationStatus | null>(null);
+  const [selected, setSelected] = useState<ReservationDTO | null>(null);
+  const [modalOpen, setModalOpen] = useState(false);
+  const { reservationsData } = useReservations({ status });
+  const { allReservationsData } = useGetMyReservations();
+  const items = reservationsData?.content || [];
+  const { changeStatus } = useChangeReservationStatus();
 
-  const handleTabChange = (index: number) => {
+  const handleTabChange = (status: ReservationStatus | null, index: number) => {
     setActiveTab(index);
-    setSelectedReservations(mapReservations(index));
+    setStatus(status);
+  };
+
+  const handleCardClick = (reservation: ReservationDTO) => {
+    setSelected(reservation);
+    setModalOpen(true);
+  };
+
+  const handleCancel = (id: number) => {
+    changeStatus({ id, status: "CANCELED" });
+  };
+  const handleConfirm = (id: number) => {
+    changeStatus({ id, status: "FULFILLED" });
   };
   return (
     <div className="min-h-screen py-8">
@@ -54,7 +61,7 @@ const Reservation = () => {
                   Total de reservas
                 </p>
                 <p className="text-4xl font-extrabold text-gray-900 mt-1">
-                  {reservations.length}
+                  {allReservationsData?.content.length}
                 </p>
               </div>
               <div className="p-4 bg-linear-to-br from-indigo-500 to-purple-600 rounded-xl shadow-lg">
@@ -71,7 +78,11 @@ const Reservation = () => {
                   Reservas disponibles
                 </p>
                 <p className="text-4xl font-extrabold text-gray-900 mt-1">
-                  {reservations.filter((r) => r.status === "AVAILABLE").length}
+                  {
+                    allReservationsData?.content.filter(
+                      (r) => r.status === "AVAILABLE",
+                    ).length
+                  }
                 </p>
               </div>
               <div className="p-4 bg-linear-to-br from-yellow-500 to-amber-600 rounded-xl shadow-lg">
@@ -87,7 +98,11 @@ const Reservation = () => {
                   Reservas confirmadas
                 </p>
                 <p className="text-4xl font-extrabold text-gray-900 mt-1">
-                  {reservations.filter((r) => r.status === "FULFILLED").length}
+                  {
+                    allReservationsData?.content.filter(
+                      (r) => r.status === "FULFILLED",
+                    ).length
+                  }
                 </p>
               </div>
               <div className="p-4 bg-linear-to-br from-green-500 to-emerald-600 rounded-xl shadow-lg">
@@ -103,7 +118,7 @@ const Reservation = () => {
             {reservationTabs.map((tab, index) => (
               <button
                 key={index}
-                onClick={() => handleTabChange(index)}
+                onClick={() => handleTabChange(tab.status, index)}
                 className={`flex-1 px-6 py-3 font-semibold text-base flex items-center justify-center gap-2 transition-all cursor-pointer
                     ${
                       activeTab === index
@@ -119,16 +134,27 @@ const Reservation = () => {
           </div>
         </div>
         {/* Cards */}
-        {selectedReservations.length > 0 ? (
+        {items.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {selectedReservations.map((reservation) => (
-              <ReservationCard key={reservation.id} reservation={reservation} />
+            {items.map((reservation) => (
+              <ReservationCard
+                key={reservation.id}
+                reservation={reservation}
+                onClick={() => handleCardClick(reservation)}
+              />
             ))}
           </div>
         ) : (
           <p>No hay resultados</p>
         )}
       </div>
+      <ReservationModal
+        open={modalOpen}
+        reservation={selected}
+        onClose={() => setModalOpen(false)}
+        onCancel={handleCancel}
+        onConfirm={handleConfirm}
+      />
     </div>
   );
 };
