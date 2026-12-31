@@ -29,7 +29,7 @@ const Subscription = () => {
           </div>
 
           {/* current subscription */}
-          {subscriptionData ? (
+          {subscriptionData && subscriptionData.status !== "EXPIRED" ? (
             <SubscriptionCard subscription={subscriptionData} />
           ) : (
             <Card>

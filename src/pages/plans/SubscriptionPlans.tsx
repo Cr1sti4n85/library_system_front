@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useNavigate } from "react-router";
 import {
   Alert,
   Button,
@@ -11,6 +10,7 @@ import {
 } from "@mui/material";
 import { formatPrice } from "../../utils/formatPrice";
 import useSubscriptionPlans from "../../features/subscription/hooks/usePlans";
+import { useSubscribe } from "../../features/subscription/hooks/useSubscribe";
 
 const planImages: Record<string, string> = {
   BASIC_MONTHLY: "/plan-basic.webp",
@@ -18,7 +18,7 @@ const planImages: Record<string, string> = {
 };
 
 const SubscriptionPlans = () => {
-  const navigate = useNavigate();
+  const { subscribe } = useSubscribe();
   const [subscribingId, setSubscribingId] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
   const { subscriptionPlansData, isPending } = useSubscriptionPlans();
@@ -26,14 +26,20 @@ const SubscriptionPlans = () => {
   const handleSubscribe = async (planId: number) => {
     setSubscribingId(planId);
     setError(null);
+    subscribe(
+      { planId },
+      {
+        onSuccess: (data) => {
+          setSubscribingId(null);
 
-    //TODO: call api
-    navigate("/subscription");
-    //in case of error
-    setError("No se pudo completar la suscripción. Inténtalo de nuevo.");
-
-    //in any case
-    setSubscribingId(null);
+          window.location.assign(data.checkoutUrl);
+        },
+        onError: (error) => {
+          setError(error.message);
+          setSubscribingId(null);
+        },
+      },
+    );
   };
 
   return (
