@@ -16,6 +16,9 @@ export const useChangeReservationStatus = () => {
         toast.success("Has confirmado la reservación");
       }
     },
+    onError: (error) => {
+      toast.error(error.message);
+    },
   });
 
   return { changeStatus, ...rest };
