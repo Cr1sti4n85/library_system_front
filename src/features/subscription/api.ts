@@ -1,5 +1,13 @@
 import API from "../../api/client";
 import type { SubscriptionDTO } from "../../types/subscription";
+import type { SubscriptionPlanDTO } from "../../types/subscriptionPlan";
+
+export const getSubscriptionPlans = async () => {
+  const response = await API.get<SubscriptionPlanDTO[]>(
+    "/api/subscription-plans",
+  );
+  return response.data;
+};
 
 export const getMyLatestSubscription = async () => {
   const response = await API.get<SubscriptionDTO>("/api/subscriptions");
