@@ -1,18 +1,14 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Alert, CircularProgress, Pagination } from "@mui/material";
 import { FavoriteBorder } from "@mui/icons-material";
 import WishlistCard from "../../features/wishlist/components/WishlistCard";
-
 import type { WishlistItemDTO } from "../../types/wishlist";
 import type { BookDTO } from "../../types/book";
-import { wishListPage } from "../../data/mockData";
-import type { PageResponse } from "../../types/pageResponse";
+import useWishlist from "../../features/wishlist/hooks/useWishlist";
 
 const Wishlist = () => {
-  // El backend usa páginas base 0; el componente Pagination de MUI usa base 1.
+  const { wishlistData, isPending } = useWishlist();
   const [page, setPage] = useState<number>(0);
-  const [data, setData] = useState<PageResponse<WishlistItemDTO> | null>(null);
-  const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const [removingId, setRemovingId] = useState<number | null>(null);
 
@@ -30,15 +26,7 @@ const Wishlist = () => {
     setRemovingId(item.id);
   };
 
-  useEffect(() => {
-    setTimeout(() => {
-      //just for testing
-      setData(wishListPage);
-      setLoading(false);
-    }, 2000);
-  }, []);
-
-  const items = data?.content ?? [];
+  const items = wishlistData?.content ?? [];
 
   return (
     <div className="min-h-screen bg-linear-to-br from-indigo-50 via-white to-purple-50">
@@ -66,7 +54,7 @@ const Wishlist = () => {
             </Alert>
           )}
 
-          {loading && !data ? (
+          {isPending && !items ? (
             <div className="flex justify-center py-20">
               <CircularProgress sx={{ color: "#4f46e5" }} />
             </div>
@@ -83,13 +71,14 @@ const Wishlist = () => {
           ) : (
             <>
               <p className="text-sm text-gray-500">
-                {data?.totalElements}{" "}
-                {data?.totalElements === 1 ? "libro" : "libros"} en tu wishlist
+                {wishlistData?.totalElements}{" "}
+                {wishlistData?.totalElements === 1 ? "libro" : "libros"} en tu
+                wishlist
               </p>
 
               <div
                 className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 transition-opacity ${
-                  loading ? "opacity-60" : ""
+                  isPending ? "opacity-60" : ""
                 }`}
               >
                 {items.map((item) => (
@@ -103,10 +92,10 @@ const Wishlist = () => {
                 ))}
               </div>
 
-              {(data?.totalPages ?? 0) > 1 && (
+              {(wishlistData?.totalPages ?? 0) > 1 && (
                 <div className="flex justify-center pt-4">
                   <Pagination
-                    count={data?.totalPages}
+                    count={wishlistData?.totalPages}
                     page={page + 1}
                     onChange={handlePageChange}
                     shape="rounded"
