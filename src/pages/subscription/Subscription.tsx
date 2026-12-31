@@ -1,11 +1,10 @@
 import { Card, CardContent, Typography } from "@mui/material";
 
-import type {} from "../../types/subscription";
-import { dummySubscription } from "../../data/mockData";
 import { SubscriptionCard } from "../../features/subscription/components/SubscriptionCard";
+import useSubscription from "../../features/subscription/hooks/useSubscription";
 
 const Subscription = () => {
-  const subscription = dummySubscription;
+  const { subscriptionData } = useSubscription();
 
   return (
     <div>
@@ -29,8 +28,8 @@ const Subscription = () => {
           </div>
 
           {/* current subscription */}
-          {subscription ? (
-            <SubscriptionCard subscription={subscription} />
+          {subscriptionData ? (
+            <SubscriptionCard subscription={subscriptionData} />
           ) : (
             <Card>
               <CardContent sx={{ p: 3, textAlign: "center" }}>
