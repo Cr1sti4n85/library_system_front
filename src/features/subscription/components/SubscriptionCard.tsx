@@ -147,10 +147,6 @@ export const SubscriptionCard = ({
                 icon={<Inventory2 sx={{ fontSize: 14, color: "#667eea" }} />}
               />
             </Box>
-            <Typography variant="caption" sx={{ color: "text.secondary" }}>
-              Renovación automática:{" "}
-              <strong>{subscription.autoRenew ? "Sí" : "No"}</strong>
-            </Typography>
           </Box>
         </Box>
 

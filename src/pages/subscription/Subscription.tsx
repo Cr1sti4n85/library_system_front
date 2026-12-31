@@ -1,11 +1,11 @@
-import { Card, CardContent, Typography } from "@mui/material";
+import { Button, Card, CardContent, Typography } from "@mui/material";
 
-import type {} from "../../types/subscription";
-import { dummySubscription } from "../../data/mockData";
 import { SubscriptionCard } from "../../features/subscription/components/SubscriptionCard";
+import useSubscription from "../../features/subscription/hooks/useSubscription";
+import { Link } from "react-router";
 
 const Subscription = () => {
-  const subscription = dummySubscription;
+  const { subscriptionData } = useSubscription();
 
   return (
     <div>
@@ -29,14 +29,22 @@ const Subscription = () => {
           </div>
 
           {/* current subscription */}
-          {subscription ? (
-            <SubscriptionCard subscription={subscription} />
+          {subscriptionData && subscriptionData.status !== "EXPIRED" ? (
+            <SubscriptionCard subscription={subscriptionData} />
           ) : (
             <Card>
               <CardContent sx={{ p: 3, textAlign: "center" }}>
                 <Typography variant="body1" sx={{ color: "text.secondary" }}>
-                  No tienes una suscripción activa.
+                  No tienes suscripciones.
                 </Typography>
+                <Button
+                  component={Link}
+                  to="/subscription-plans"
+                  variant="contained"
+                  sx={{ mt: 2 }}
+                >
+                  Ver planes
+                </Button>
               </CardContent>
             </Card>
           )}

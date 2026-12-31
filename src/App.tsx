@@ -14,6 +14,7 @@ import ForgotPassword from "./pages/forgot-password/ForgotPassword";
 import Activation from "./pages/auth/Activation";
 import ResetPassword from "./pages/forgot-password/ResetPassword";
 import ProtectedRoute from "./features/auth/components/ProtectedRoutes";
+import SubscriptionPlans from "./pages/plans/SubscriptionPlans";
 
 function App() {
   return (
@@ -28,6 +29,7 @@ function App() {
             <Route path="/my-reservations" element={<Reservation />} />
             <Route path="/my-fines" element={<Fines />} />
             <Route path="/subscriptions" element={<Subscription />} />
+            <Route path="/subscription-plans" element={<SubscriptionPlans />} />
             <Route path="/wishlist" element={<Wishlist />} />
             <Route path="/profile" element={<Profile />} />
           </Route>
