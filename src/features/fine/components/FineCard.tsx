@@ -9,7 +9,7 @@ import {
   ReportProblem,
   Report,
 } from "@mui/icons-material";
-import { Divider } from "@mui/material";
+import { CircularProgress, Divider } from "@mui/material";
 import { formatDate } from "../../../utils/formatDate";
 import type { FineDTO, FineStatus, FineType } from "../../../types/fine";
 
@@ -30,7 +30,7 @@ const statusStyles: Record<
   WAIVED: {
     gradient: "from-gray-100 to-slate-100",
     text: "text-gray-600",
-    label: "Condonada",
+    label: "Cancelada",
   },
 };
 
@@ -69,9 +69,10 @@ const formatAmount = (amount: number) =>
 type FineCardProps = {
   fine: FineDTO;
   onPay?: (fine: FineDTO) => void;
+  isPending?: boolean;
 };
 
-const FineCard = ({ fine, onPay }: FineCardProps) => {
+const FineCard = ({ fine, onPay, isPending }: FineCardProps) => {
   const style = statusStyles[fine.status];
 
   return (
@@ -184,8 +185,14 @@ const FineCard = ({ fine, onPay }: FineCardProps) => {
             onClick={() => onPay(fine)}
             className="mt-5 w-full flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-semibold text-white bg-linear-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 shadow-md hover:shadow-lg transition-all cursor-pointer"
           >
-            <Payment className="w-5 h-5" />
-            Pagar multa
+            {isPending ? (
+              <CircularProgress sx={{ color: "#efeff5" }} size={"1.25rem"} />
+            ) : (
+              <>
+                <Payment className="w-5 h-5" />
+                "Pagar multa"
+              </>
+            )}
           </button>
         )}
       </div>

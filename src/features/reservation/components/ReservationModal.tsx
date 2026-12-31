@@ -72,18 +72,10 @@ const ReservationModal = ({
     if (id === undefined) return;
     setLoading(type);
     setError(null);
-    try {
-      action(id);
-      onClose();
-    } catch {
-      setError(
-        type === "cancel"
-          ? "No se pudo cancelar la reservación. Inténtalo de nuevo."
-          : "No se pudo confirmar la reservación. Inténtalo de nuevo.",
-      );
-    } finally {
-      setLoading(null);
-    }
+    action(id);
+    onClose();
+
+    setLoading(null);
   };
 
   return (
