@@ -60,6 +60,8 @@ const LoginForm = ({
       fullName: data.fullName,
       phone: data.phone,
       lastLogin: data.lastLogin,
+      authProvider: data.authProvider,
+      profileImage: data.profileImage,
     });
     navigate("/");
   };

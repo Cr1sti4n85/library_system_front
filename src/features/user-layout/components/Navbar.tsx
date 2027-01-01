@@ -11,14 +11,12 @@ import IconButton from "@mui/material/IconButton";
 import { drawerWidth } from "../../../utils/constants";
 import { Contrast, Menu, Notifications, Search } from "@mui/icons-material";
 import { useIsActive } from "../../../hooks/useIsActive";
-
 import { navigationItems } from "./NavigationItems";
+import { useContext } from "react";
+import { UserContext } from "../../../context/userContext";
 
 const Navbar = () => {
-  const user = {
-    fullName: "Larry Page",
-    profilePicture: "https://randomuser.me/api/portraits/men/76.jpg",
-  };
+  const user = useContext(UserContext)?.userData;
   const isActive = useIsActive();
   return (
     <AppBar
@@ -60,7 +58,10 @@ const Navbar = () => {
         </Box>
         <Tooltip title="Cuenta">
           <IconButton sx={{ ml: 1 }} onClick={() => console.log("Cuenta")}>
-            <Avatar src={user?.profilePicture} sx={{ width: 36, height: 36 }}>
+            <Avatar
+              src={user?.profileImage || undefined}
+              sx={{ width: 36, height: 36 }}
+            >
               {user?.fullName?.charAt(0).toUpperCase()}
             </Avatar>
           </IconButton>
