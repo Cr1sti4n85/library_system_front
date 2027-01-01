@@ -1,5 +1,5 @@
 export type BookDTO = {
-  id?: number;
+  id: number;
   isbn: string;
   title: string;
   author: string;

@@ -1,6 +1,6 @@
 import { Delete, Person } from "@mui/icons-material";
 import { Button } from "@mui/material";
-import type { BookDTO } from "../../types/book";
+import type { BookDTO } from "../../../types/book";
 
 interface WishlistCardProps {
   book: BookDTO;

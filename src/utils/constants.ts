@@ -13,6 +13,8 @@ export const loanTabs = [
 
 export const REDIRECT_SECONDS = 5;
 
+export const PAGE_SIZE = 9;
+
 export const statusLabels: Record<ReservationStatus, string> = {
   PENDING: "Pendiente",
   AVAILABLE: "Disponible",

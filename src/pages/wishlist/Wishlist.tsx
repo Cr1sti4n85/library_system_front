@@ -2,15 +2,30 @@ import { useState } from "react";
 import { Alert, CircularProgress, Pagination } from "@mui/material";
 import { FavoriteBorder } from "@mui/icons-material";
 import WishlistCard from "../../features/wishlist/components/WishlistCard";
-import type { WishlistItemDTO } from "../../types/wishlist";
 import type { BookDTO } from "../../types/book";
 import useWishlist from "../../features/wishlist/hooks/useWishlist";
+import { useRemoveFromWishlist } from "../../features/wishlist/hooks/useRemoveFromWishlist";
+import ConfirmRemoveDialog from "../../features/wishlist/components/ConfirmRemoveDialog";
+import { PAGE_SIZE } from "../../utils/constants";
 
 const Wishlist = () => {
-  const { wishlistData, isPending } = useWishlist();
   const [page, setPage] = useState<number>(0);
+  const { wishlistData, isPending, isPlaceholderData } = useWishlist(
+    page,
+    PAGE_SIZE,
+  );
+  if (
+    wishlistData &&
+    !isPlaceholderData &&
+    page > 0 &&
+    page >= wishlistData.totalPages
+  ) {
+    setPage(Math.max(wishlistData.totalPages - 1, 0));
+  }
   const [error, setError] = useState<string | null>(null);
   const [removingId, setRemovingId] = useState<number | null>(null);
+  const [itemToRemove, setItemToRemove] = useState<BookDTO | null>(null);
+  const { remove } = useRemoveFromWishlist();
 
   const handlePageChange = (_: React.ChangeEvent<unknown>, value: number) => {
     setPage(value - 1);
@@ -22,8 +37,24 @@ const Wishlist = () => {
     console.log("Ver detalles", book.id);
   };
 
-  const handleRemove = async (item: WishlistItemDTO) => {
-    setRemovingId(item.id);
+  const handleRemove = async (item: BookDTO) => {
+    setItemToRemove(item);
+  };
+
+  const handleCancelRemove = () => {
+    setItemToRemove(null);
+  };
+
+  const handleConfirmRemove = () => {
+    if (!itemToRemove) return;
+    setRemovingId(itemToRemove.id);
+    remove(itemToRemove.id, {
+      onError: (error) => {
+        setError(error.message);
+        setRemovingId(null);
+      },
+    });
+    setItemToRemove(null);
   };
 
   const items = wishlistData?.content ?? [];
@@ -54,7 +85,7 @@ const Wishlist = () => {
             </Alert>
           )}
 
-          {isPending && !items ? (
+          {isPending ? (
             <div className="flex justify-center py-20">
               <CircularProgress sx={{ color: "#4f46e5" }} />
             </div>
@@ -78,7 +109,7 @@ const Wishlist = () => {
 
               <div
                 className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 transition-opacity ${
-                  isPending ? "opacity-60" : ""
+                  isPlaceholderData ? "opacity-60" : ""
                 }`}
               >
                 {items.map((item) => (
@@ -87,7 +118,7 @@ const Wishlist = () => {
                     book={item.book}
                     removing={removingId === item.id}
                     onViewDetails={handleViewDetails}
-                    onRemove={() => handleRemove(item)}
+                    onRemove={() => handleRemove(item.book)}
                   />
                 ))}
               </div>
@@ -113,6 +144,11 @@ const Wishlist = () => {
           )}
         </section>
       </div>
+      <ConfirmRemoveDialog
+        open={itemToRemove !== null}
+        onCancel={handleCancelRemove}
+        onConfirm={handleConfirmRemove}
+      />
     </div>
   );
 };
