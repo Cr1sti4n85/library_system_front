@@ -24,18 +24,21 @@ import { useUpdateProfile } from "../../features/profile/hooks/useUpdateProfile"
 import { toast } from "react-toastify";
 import useAuth from "../../hooks/useAuth";
 import { inputSx, primaryButtonSx } from "../../utils/sxStyles/profileStyles";
+import { parseUpdatedUser } from "../../schemas/updateProfileSchema";
 
 const Profile = () => {
   const { userData } = useAuth();
   const ctx = useContext(UserContext);
   const { update } = useUpdateProfile();
-  const [fullName, setFullName] = useState<string | undefined>(
-    userData?.fullName,
-  );
-  const [email, setEmail] = useState<string | undefined>(userData?.email);
-  const [phone, setPhone] = useState<string | null>(userData?.phone ?? null);
+  const [error, setError] = useState<{
+    message: string;
+    path: string;
+  } | null>(null);
+  const [fullName, setFullName] = useState<string>(userData?.fullName || "");
+  const [email, setEmail] = useState<string>(userData?.email || "");
+  const [phone, setPhone] = useState<string | null>(userData?.phone ?? "");
   const [profileImage, setProfileImage] = useState<string | null>(
-    userData?.profileImage ?? null,
+    userData?.profileImage ?? "",
   );
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -60,12 +63,25 @@ const Profile = () => {
 
   const handleSaveProfile = (e: React.SyntheticEvent) => {
     e.preventDefault();
-    if (!fullName || !email) return;
+    const result = parseUpdatedUser({
+      fullName,
+      email,
+      phone: phone || null,
+      profileImage: profileImage || null,
+    });
+    if (result.error && result.errors) {
+      setError({
+        message: result.errors[0].message,
+        path: result.errors[0].path[0] as string,
+      });
+      return;
+    }
     const updatedUser = { fullName, email, phone, profileImage };
     update(updatedUser, {
       onSuccess: (data) => {
         toast.success("Perfil actualizado con éxito.");
         ctx?.saveUserData(data);
+        setError(null);
       },
       onError: (error) => {
         toast.error(error.message);
@@ -172,8 +188,8 @@ const Profile = () => {
                   label="Nombre completo"
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  error={fullNameEmpty}
-                  helperText={fullNameEmpty ? "El nombre es obligatorio" : ""}
+                  error={error?.path === "fullName"}
+                  helperText={error?.path === "fullName" ? error.message : ""}
                   slotProps={{
                     input: {
                       startAdornment: (
@@ -192,8 +208,8 @@ const Profile = () => {
                   label="Correo electrónico"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  error={emailEmpty}
-                  helperText={emailEmpty ? "El correo es obligatorio" : ""}
+                  error={error?.path === "email"}
+                  helperText={error?.path === "email" ? error.message : ""}
                   slotProps={{
                     input: {
                       startAdornment: (
@@ -211,6 +227,8 @@ const Profile = () => {
                   label="Teléfono"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
+                  error={error?.path === "phone"}
+                  helperText={error?.path === "phone" ? error.message : ""}
                   slotProps={{
                     input: {
                       startAdornment: (
