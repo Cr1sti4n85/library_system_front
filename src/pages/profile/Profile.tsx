@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useContext, useRef, useState } from "react";
 import {
   Alert,
   Avatar,
@@ -18,42 +18,24 @@ import {
   Visibility,
   VisibilityOff,
 } from "@mui/icons-material";
-import { user } from "../../data/mockData";
-
-const inputSx = {
-  marginBottom: "1rem",
-  "& .MuiOutlinedInput-root": {
-    "&:hover fieldset": { borderColor: "#4f46e5" },
-    "&.Mui-focused fieldset": { borderColor: "#4f46e5" },
-  },
-  "& .MuiInputLabel-root.Mui-focused": { color: "#4f46e5" },
-};
-
-const primaryButtonSx = {
-  textTransform: "none",
-  fontWeight: 600,
-  background: "linear-gradient(to right, #4f46e5, #9333ea)",
-  "&:hover": {
-    background: "linear-gradient(to right, #4338ca, #7e22ce)",
-  },
-  "&.Mui-disabled": {
-    background: "#e5e7eb",
-    color: "#9ca3af",
-  },
-};
-
-const formatLastLogin = (iso: string) =>
-  new Date(iso).toLocaleString("es-MX", {
-    dateStyle: "long",
-    timeStyle: "short",
-  });
+import { UserContext } from "../../context/userContext";
+import { formatLastLogin } from "../../utils/formatLastLogin";
+import { useUpdateProfile } from "../../features/profile/hooks/useUpdateProfile";
+import { toast } from "react-toastify";
+import useAuth from "../../hooks/useAuth";
+import { inputSx, primaryButtonSx } from "../../utils/sxStyles/profileStyles";
 
 const Profile = () => {
-  const [fullName, setFullName] = useState<string>(user.fullName);
-  const [email, setEmail] = useState<string>(user.email);
-  const [phone, setPhone] = useState<string>(user.phone ?? "");
+  const { userData } = useAuth();
+  const ctx = useContext(UserContext);
+  const { update } = useUpdateProfile();
+  const [fullName, setFullName] = useState<string | undefined>(
+    userData?.fullName,
+  );
+  const [email, setEmail] = useState<string | undefined>(userData?.email);
+  const [phone, setPhone] = useState<string | null>(userData?.phone ?? null);
   const [profileImage, setProfileImage] = useState<string | null>(
-    user.profileImage ?? null,
+    userData?.profileImage ?? null,
   );
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -63,8 +45,8 @@ const Profile = () => {
   const [showNew, setShowNew] = useState<boolean>(false);
 
   // Validations
-  const fullNameEmpty = fullName.trim() === "";
-  const emailEmpty = email.trim() === "";
+  const fullNameEmpty = fullName?.trim() === "";
+  const emailEmpty = email?.trim() === "";
   const canSaveProfile = !fullNameEmpty && !emailEmpty;
   const canChangePassword =
     currentPassword.trim() !== "" && newPassword.trim() !== "";
@@ -72,19 +54,27 @@ const Profile = () => {
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
-      // Solo vista previa local; la subida real va en la lógica.
       setProfileImage(URL.createObjectURL(file));
     }
   };
 
-  const handleSaveProfile = (e: React.FormEvent) => {
+  const handleSaveProfile = (e: React.SyntheticEvent) => {
     e.preventDefault();
-    // TODO
+    if (!fullName || !email) return;
+    const updatedUser = { fullName, email, phone, profileImage };
+    update(updatedUser, {
+      onSuccess: (data) => {
+        toast.success("Perfil actualizado con éxito.");
+        ctx?.saveUserData(data);
+      },
+      onError: (error) => {
+        toast.error(error.message);
+      },
+    });
   };
 
-  const handleChangePassword = (e: React.FormEvent) => {
+  const handleChangePassword = (e: React.SyntheticEvent) => {
     e.preventDefault();
-    // TODO
   };
 
   return (
@@ -156,7 +146,10 @@ const Profile = () => {
 
               <div className="pt-4 border-t border-gray-200 flex  justify-center gap-2 text-xs text-gray-500">
                 <AccessTime sx={{ fontSize: 16 }} />
-                <span>Último acceso: {formatLastLogin(user.lastLogin)}</span>
+                <span>
+                  Último acceso:{" "}
+                  {userData && formatLastLogin(userData?.lastLogin)}
+                </span>
               </div>
             </div>
           </aside>
@@ -245,7 +238,7 @@ const Profile = () => {
             </form>
 
             {/* Change Password */}
-            {user.authProvider === "LOCAL" && (
+            {userData?.authProvider === "LOCAL" && (
               <form
                 onSubmit={handleChangePassword}
                 className="bg-white rounded-xl shadow-md p-6 border border-gray-100"

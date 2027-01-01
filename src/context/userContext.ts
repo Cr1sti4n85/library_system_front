@@ -2,7 +2,9 @@ import { createContext } from "react";
 
 export type SavedUserData = {
   email: string;
-  phone: string | undefined | null;
+  phone: string | null;
+  profileImage: string | null;
+  authProvider: "LOCAL" | "GOOGLE";
   fullName: string;
   lastLogin: string;
 };
